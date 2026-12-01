@@ -12,23 +12,20 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from src.ai_ready import inspection_training as training
+from src.ai_ready import context_features
+from src.ingestion import snapshot
 from src.bronze.paths import PROJECT_ROOT
 
 
 OUTPUT = Path("data/ai_ready/inspection_training")
 CONTRACT = Path("metadata/feature_dictionary/inspection_training/contract.json")
-INSPECTIONS = Path("data/02_silver/04_license/04_food_inspections.parquet")
-VIOLATIONS = Path("data/03_gold/02_violation/02_violations_analysis_mart.parquet")
+INSPECTIONS = Path("data/02_silver/food_inspections.parquet")
+VIOLATIONS = Path("data/03_gold/facts/02_fact_inspection_violation.parquet")
 QUARANTINE = Path("data/02_silver/02_violation/02_inspection_violations_quarantine.parquet")
-RECURRENCE = Path("data/03_gold/03_repeat_inspection/03_repeat_violation_mart.parquet")
+RECURRENCE = Path("data/03_gold/facts/03_fact_repeat_violation.parquet")
 RECONCILIATION = Path("reports/quality/violations_reconciliation.json")
-ORIGIN_03 = Path("metadata/lineage/03_repeat_inspection/bronze_manifest.json")
-ORIGIN_04 = Path("metadata/lineage/04_license/bronze_manifest.json")
-CHECKSUMS = {
-    Path("reports/02_violation/parquet_sha256sums.txt"): (VIOLATIONS, QUARANTINE),
-    Path("reports/03_repeat_inspection/parquet_sha256sums.txt"): (RECURRENCE,),
-    Path("reports/04_license/parquet_sha256sums.txt"): (INSPECTIONS,),
-}
+CONTEXT_AREA = Path("data/03_gold/facts/05_fact_inspection_area.parquet")
+CONTEXT_LICENSES = Path("data/02_silver/business_licenses.parquet")
 SUMMARY = "validation_summary.json"
 MANIFEST = "manifest.json"
 BATCH_SIZE = 16_384
@@ -54,38 +51,20 @@ def parquet_rows(path, columns=None):
 
 
 def verify_sources(root):
-    evidence = (CONTRACT, RECONCILIATION, ORIGIN_03, ORIGIN_04, *CHECKSUMS)
-    source_digests = {path.as_posix(): sha256(root / path) for path in evidence}
-    for checksums, files in CHECKSUMS.items():
-        lines = (root / checksums).read_text(encoding="ascii").splitlines()
-        entries = (line.split(maxsplit=1) for line in lines if line.strip())
-        manifest = {path: digest for digest, path in entries}
-        for path in files:
-            digest = sha256(root / path)
-            if digest != manifest.get(path.as_posix()):
-                raise ValueError(f"Published Parquet SHA-256 mismatch: {path}")
-            source_digests[path.as_posix()] = digest
-
+    manifest = snapshot.verify(root)
+    paths = (INSPECTIONS, VIOLATIONS, QUARANTINE, RECURRENCE, RECONCILIATION, CONTEXT_AREA, CONTEXT_LICENSES)
+    source_digests = {path.as_posix(): sha256(root / path) for path in (*paths, CONTRACT)}
+    for path in paths:
+        if manifest['artifacts'].get(path.as_posix(), {}).get('sha256') != source_digests[path.as_posix()]:
+            raise ValueError(f"Published input is missing from current snapshot: {path}")
     report = read_json(root / RECONCILIATION)
-    if report["status"] != "PASS" or any(report["issues"].values()):
-        raise ValueError("Published 02 violation reconciliation did not pass")
-    origin03 = read_json(root / ORIGIN_03)
-    origin04, = (entry for entry in read_json(root / ORIGIN_04)["entries"]
-                 if entry["table"] == "food_inspections")
-    source_sha = origin04["source_sha256"]
-    recurrence_metadata = pq.read_metadata(root / RECURRENCE).metadata
-    if (source_sha != origin03["sha256"] or source_sha != report["origin_sha256"]
-            or source_sha.encode("ascii") != recurrence_metadata.get(b"source_sha256")
-            or recurrence_metadata.get(b"violation_source") != b"domain02"):
-        raise ValueError("Published inputs must share an inspection source with Domain 02-based labels")
-
-    expected_inspections = origin04["row_count"]
-    counts = report["counts"]
-    if (expected_inspections != origin03["logical_row_count"] or expected_inspections != counts["bronze_inspections"]
-            or expected_inspections != pq.read_metadata(root / INSPECTIONS).num_rows
-            or counts["accepted"] != pq.read_metadata(root / VIOLATIONS).num_rows
-            or counts["quarantined"] != pq.read_metadata(root / QUARANTINE).num_rows):
-        raise ValueError("Published inspection or violation row counts disagree with provenance")
+    source_sha = manifest['origin']['food_inspections']['sha256'].lower()
+    if report['status'] != 'PASS' or any(report['issues'].values()) or report['origin_sha256'].lower() != source_sha:
+        raise ValueError('Published inputs must share an inspection source and pass reconciliation')
+    for path, count in ((INSPECTIONS, manifest['origin']['food_inspections']['rows']),
+                        (VIOLATIONS, report['counts']['accepted']), (QUARANTINE, report['counts']['quarantined'])):
+        if pq.read_metadata(root/path).num_rows != count:
+            raise ValueError(f'Published input row count differs: {path}')
     return source_sha, source_digests
 
 
@@ -106,16 +85,16 @@ def read_inspections(path):
 
 def read_codes(accepted_path, quarantine_path, inspections):
     codes = defaultdict(set)
-    for row in parquet_rows(accepted_path, ["inspection_id", "source_row_num", "violation_code"]):
-        key, code = row["inspection_id"], row["violation_code"]
+    for row in parquet_rows(accepted_path, ["inspection_key", "source_row_num", "violation_cd"]):
+        key, code = row["inspection_key"], row["violation_cd"]
         source = inspections.get(key)
         if source is None or source.source_row != row["source_row_num"] or not code:
             raise ValueError(f"02 Gold violation disagrees with shared inspection: {key!r}")
         codes[key].add(code)
 
     rejected = set()
-    for row in parquet_rows(quarantine_path, ["inspection_id", "source_row_num"]):
-        key = row["inspection_id"]
+    for row in parquet_rows(quarantine_path, ["inspection_key", "source_row_num"]):
+        key = row["inspection_key"]
         source = inspections.get(key)
         if source is None or source.source_row != row["source_row_num"]:
             raise ValueError(f"02 quarantine disagrees with shared inspection: {key!r}")
@@ -197,7 +176,7 @@ def build(root=PROJECT_ROOT, output_dir=None, *, verify_only=False):
     lineage = {
         "source_sha256": source_sha,
         "input_sha256": inputs,
-        "code_sha256": {Path(path).name: sha256(Path(path)) for path in (__file__, training.__file__)},
+        "code_sha256": {Path(path).name: snapshot.text_sha256(Path(path)) for path in (__file__, training.__file__, context_features.__file__)},
         "pyarrow_version": pa.__version__,
     }
     release_id = hashlib.sha256(json_bytes(lineage)).hexdigest()[:20]
@@ -210,12 +189,12 @@ def build(root=PROJECT_ROOT, output_dir=None, *, verify_only=False):
     inspections = read_inspections(root / INSPECTIONS)
     codes, rejected = read_codes(root / VIOLATIONS, root / QUARANTINE, inspections)
     labels, label_counts = training.load_recurrence_labels(
-        parquet_rows(root / RECURRENCE), inspections, codes, rejected, rules,
+        (dict(row, license_number_key=row.get("source_license_number_text", row["license_number_key"])) for row in parquet_rows(root / RECURRENCE)), inspections, codes, rejected, rules,
     )
-    examples = training.training_examples(inspections.values(), codes, rejected, labels, rules)
+    examples = context_features.enrich(training.training_examples(inspections.values(), codes, rejected, labels, rules), context_features.load(root, rules.history_days))
 
     parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".build-", dir=parent) as pending:
+    with snapshot.build_directory(parent) as pending:
         stage = Path(pending) / release_id
         stage.mkdir()
         summary = {

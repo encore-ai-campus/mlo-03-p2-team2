@@ -1,0 +1,439 @@
+{
+  "artifacts": {
+    "data/01_bronze/business_licenses.parquet": {
+      "bytes": 108391144,
+      "parts": {
+        "data/01_bronze/business_licenses.parquet.part-001": "98cf15d69d9cbb5d722bd047b11c8ea42a9ddc0b4dda99be46658c8144ad40f1",
+        "data/01_bronze/business_licenses.parquet.part-002": "3850c306ed19f4a2ed61613874f1bfb93d36b66469b7e5a3362a11f412beee88"
+      },
+      "sha256": "fe1aba72b4cc651d66f18c7a937ffa7c6d1bbcfbc5b700514860628be9415169"
+    },
+    "data/01_bronze/community_areas.parquet": {
+      "bytes": 629960,
+      "sha256": "5e7cf4f47838c512524771e4cd3d8ddad49c6796fd5ff5202ef88da50d41b0c5"
+    },
+    "data/01_bronze/food_inspections.parquet": {
+      "bytes": 65953496,
+      "sha256": "80d50df440e15d57a4b48288f4905314a8a6fc3a7d2c08a7795566a3ea78434d"
+    },
+    "data/02_silver/02_violation/02_inspection_violations_quarantine.parquet": {
+      "bytes": 19638,
+      "sha256": "646833d1a870d173e9949f4fad99fe7cfa1802ec12f5bdeb6c63aaa91efae9f6"
+    },
+    "data/02_silver/03_repeat_inspection/03_inspection_history.parquet": {
+      "bytes": 5790292,
+      "sha256": "aae4a8483511e0efa3216d2d71e669f79166261b65f98cb96f10d975822aeeab"
+    },
+    "data/02_silver/05_geospatial/inspection_community_areas.parquet": {
+      "bytes": 1417100,
+      "sha256": "08a6fea3b7cdd9570702b28c2ba76b07afde8192a9ac54d5a8be4537daafb7cf"
+    },
+    "data/02_silver/05_geospatial/inspection_geography.parquet": {
+      "bytes": 1310247,
+      "sha256": "f7acd1ca132a75b81c70e8baae080e09ad8aa8deca1e07584a25a95eca011ec0"
+    },
+    "data/02_silver/business_licenses.parquet": {
+      "bytes": 58088017,
+      "sha256": "a7f9f5c6d3cafa1c003c10d8a6f12a63ba932a8ee9de6c2c0283b9fdc3059b0b"
+    },
+    "data/02_silver/business_licenses_quality_flags.parquet": {
+      "bytes": 1823102,
+      "sha256": "826504864b8c5e7d75ceeac4229be10fe8ad10ded71dfb2e28616fe72084830f"
+    },
+    "data/02_silver/community_areas.parquet": {
+      "bytes": 623500,
+      "sha256": "7efbcb3e3ffb72e756b7b59b18dec41ba2e379fd7001ae1a2c0b3999dd9a355a"
+    },
+    "data/02_silver/community_areas_quality_flags.parquet": {
+      "bytes": 725,
+      "sha256": "b1d3484c85ba0ed5b28114bbcb9b1b99e76b6acf8f01e0b4e9492db244e12408"
+    },
+    "data/02_silver/food_inspections.parquet": {
+      "bytes": 57829214,
+      "sha256": "ffefb29ec9efc059f1740bd8f57d9041af24143df598fc88f28b74bca04a5556"
+    },
+    "data/02_silver/food_inspections_quality_flags.parquet": {
+      "bytes": 594622,
+      "sha256": "3764c9bdf4c3cc83322695a16b1200c96e9c6fdf18e02fbb24248ff585e18cb6"
+    },
+    "data/02_silver/inspection_rule_flags.parquet": {
+      "bytes": 612986,
+      "sha256": "5acbd060084c5559d0c07dd4562dddecb89f3809593c882673e2ffb50c22ecc1"
+    },
+    "data/03_gold/dimensions/dim_community_area.parquet": {
+      "bytes": 2928,
+      "sha256": "a7673a04215d1e50699413414266085743c0e755598bd05565d2c76a0c71af06"
+    },
+    "data/03_gold/dimensions/dim_date.parquet": {
+      "bytes": 53703,
+      "sha256": "3496d2a725c899bc6482817de84ef856aef9150f600bcaeb0083dc62df939a2e"
+    },
+    "data/03_gold/dimensions/dim_establishment.parquet": {
+      "bytes": 1379962,
+      "sha256": "f6aa1951574c1e4a7e47efce1082c5ebe24529d8df924eb2a3f9294d14026452"
+    },
+    "data/03_gold/dimensions/dim_facility_type.parquet": {
+      "bytes": 9816,
+      "sha256": "2f40375568622d67902731f7cf8b8775e25e04893f1317507769270afeeb15fb"
+    },
+    "data/03_gold/dimensions/dim_inspection_type.parquet": {
+      "bytes": 3988,
+      "sha256": "6099a06477ca9b32deaaa17954ac8b11d5c7e9b68c10a48e808037c4d1005034"
+    },
+    "data/03_gold/dimensions/dim_license.parquet": {
+      "bytes": 690215,
+      "sha256": "8260dcccf692f301f86d5f1b5d1ce8852f19fc435066904d0e01286a3304bb92"
+    },
+    "data/03_gold/dimensions/dim_result.parquet": {
+      "bytes": 2065,
+      "sha256": "6058f9c8e3c04346e3afc81c24dc70663a4e1ced6a2a98e71cd15f93ae57c33e"
+    },
+    "data/03_gold/dimensions/dim_risk_level.parquet": {
+      "bytes": 1911,
+      "sha256": "955d6870d4b9b0506142ae48447c30650de0e85c6a3fe5c681bf2317adc75bff"
+    },
+    "data/03_gold/dimensions/dim_violation.parquet": {
+      "bytes": 5272,
+      "sha256": "59b9b13375a3f3801a73d128eadfaa369caa296f54cb845a23bcffe5501dcb51"
+    },
+    "data/03_gold/facts/01_fact_inspection.parquet": {
+      "bytes": 3618011,
+      "sha256": "d03cc3326c56418396776832246b06de0d84a151e65646545b89ae9781bdfdb3"
+    },
+    "data/03_gold/facts/02_fact_inspection_violation.parquet": {
+      "bytes": 72983014,
+      "sha256": "29fe320a896d982a87718e986fca6554376c3b8176b5a085d3c34ebb9c8ba17e"
+    },
+    "data/03_gold/facts/03_fact_reinspection.parquet": {
+      "bytes": 1227058,
+      "sha256": "de0e72106c60d59ed64fa87450badacd6f82b9d3c9cb91f12153cdfcdefbdf0d"
+    },
+    "data/03_gold/facts/03_fact_repeat_violation.parquet": {
+      "bytes": 4660577,
+      "sha256": "53d2e40a6383745942b5a7c3ec3d78d010d9bd99d9917f5a85c86a92a0535fd0"
+    },
+    "data/03_gold/facts/04_fact_inspection_license_match.parquet": {
+      "bytes": 4652607,
+      "sha256": "f7ca7e2e4621cff532f3fc55fab683e8ffca0e983526a351f2626da310b6e123"
+    },
+    "data/03_gold/facts/04_fact_license_event.parquet": {
+      "bytes": 16207814,
+      "sha256": "6316143426e685c54c9f50402f07199c83feeaf9accf7609fbe04a686f4488ff"
+    },
+    "data/03_gold/facts/05_fact_inspection_area.parquet": {
+      "bytes": 1408588,
+      "sha256": "648c64702c3f8306463e8fbdecf741d3d33b347f7ee6a2063efbea3cf3ff98ce"
+    },
+    "data/03_gold/marts/01_inspection/failure_ranking_by_facility.csv": {
+      "bytes": 1846,
+      "sha256": "fc4691b86852779d0b30a40cb97232cef8f6c306172bc5b58e3f074960bc770d"
+    },
+    "data/03_gold/marts/01_inspection/failure_ranking_by_facility_inspection.csv": {
+      "bytes": 5514,
+      "sha256": "20d30f5566dce3607ea7acdaf2308f3bd7cd2bb30af8033949776839c1c1fd17"
+    },
+    "data/03_gold/marts/01_inspection/failure_ranking_by_inspection_type.csv": {
+      "bytes": 1238,
+      "sha256": "d81db2d35a81f916dad2c4f802967c325cf910b4807641f1c8d4de32710da626"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_facility.csv": {
+      "bytes": 19105,
+      "sha256": "3efa81614c4fe5bbac848f0c87ada198ca820025ce3dc518781d7e3de91fd727"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_facility_inspection.csv": {
+      "bytes": 85623,
+      "sha256": "6aa08aaf2f19b2bc917cb36fa3218df21979cf0a6418f02872e014fb9349b52d"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_inspection_type.csv": {
+      "bytes": 4338,
+      "sha256": "04b2ddce733e8f87fa940ae1eb227fbecff0bceaa168f7d2ae63c360320c0312"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_month.csv": {
+      "bytes": 10812,
+      "sha256": "9b86fe964396aa9160576d05d95f23707d6d24a20705ec56e3d38eec04d8c6de"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_month_facility_inspection_risk.csv": {
+      "bytes": 1593127,
+      "sha256": "019923aadd8743c3d06702a454929d4aa3f80b8a87dea624f045a4453fe79444"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_risk.csv": {
+      "bytes": 415,
+      "sha256": "c24daf9b999f50819bf8d784d78e1ce6a0d0f2d491435ef0157e1956ef59696d"
+    },
+    "data/03_gold/marts/01_inspection/performance_by_year.csv": {
+      "bytes": 1109,
+      "sha256": "9d83977afa646953cb68fd0d89ccef40e03ef022ba805414f9d95cf7508204d5"
+    },
+    "data/03_gold/marts/05_geospatial/05_fact_inspection_area_period_month.parquet": {
+      "bytes": 74348,
+      "sha256": "b6e8be25dc93c1e77b2e0039fa3be2333f01c2a9e4563c2ad9e77398abc17ab4"
+    },
+    "data/03_gold/marts/05_geospatial/05_fact_inspection_area_period_year.parquet": {
+      "bytes": 25360,
+      "sha256": "cdbdb1e50efc92c9b5f36e6a23381e1bb146afcccf0f5272eaa9c9ce0c27ef40"
+    },
+    "data/03_gold/marts/05_geospatial/05_fact_violation_area_period_month.parquet": {
+      "bytes": 1146774,
+      "sha256": "8d7dd06998373a61baf8ab713c5a4a4e392306a636497c8e0b323c2ed52172a0"
+    },
+    "data/03_gold/marts/05_geospatial/05_fact_violation_area_period_year.parquet": {
+      "bytes": 370786,
+      "sha256": "fef76617c621750294fc12e95aa7afb3ea53a2c4bb8aa7a546d561f071e1e3a6"
+    },
+    "data/03_gold/marts/05_geospatial/05_fact_violation_coverage_area_period_month.parquet": {
+      "bytes": 92868,
+      "sha256": "6992ea8c26421016c99e7370693a9446f2257b87b96b9d0a4002b0a4af40e406"
+    },
+    "data/03_gold/marts/05_geospatial/05_fact_violation_coverage_area_period_year.parquet": {
+      "bytes": 32149,
+      "sha256": "6ce0f2d99b53f295877847ee75395b149bc48a497fbebf5ad1e7ce70dade0d5a"
+    },
+    "data/ai_ready/inspection_training/4066071a711d987dd02c/01_preinspection_failure.parquet": {
+      "bytes": 7119262,
+      "sha256": "75ba5cb8439888219881ee8ee91998e648b63f55fd659b3d5b42a3e8f9d09979"
+    },
+    "data/ai_ready/inspection_training/4066071a711d987dd02c/03_next_inspection_violation_recurrence.parquet": {
+      "bytes": 3896777,
+      "sha256": "c70bb3a874c9915d652232d28b346c8043a49856463c09752b5fdb2d294f6c15"
+    },
+    "data/ai_ready/inspection_training/4066071a711d987dd02c/manifest.json": {
+      "bytes": 1930,
+      "sha256": "e7a2bf69c327fe704a9674c84c05a085de3820ead36bbe6c952479f866e05df6"
+    },
+    "data/ai_ready/inspection_training/4066071a711d987dd02c/validation_summary.json": {
+      "bytes": 1585,
+      "sha256": "ccb696e69bfef6ec1a4373c2b1790248eff1b1434f6487ddc6e5cad0106d6480"
+    },
+    "metadata/data_dictionary/05_geospatial/column_contract.json": {
+      "bytes": 9840,
+      "sha256": "e8748203e04a973f2069cb84ccd5252b1011cfcecade89be858b71291c1c9a83"
+    },
+    "metadata/data_dictionary/README.md": {
+      "bytes": 1670,
+      "sha256": "1b36bde16978600ca0420515a24809593666943cf12e5c499cac3eb8b46e4082"
+    },
+    "metadata/data_dictionary/domains.csv": {
+      "bytes": 1151,
+      "sha256": "3ce73974567e95b2817dbe81e7430ddd130a22ae93c571f2cfc24fa74c54d029"
+    },
+    "metadata/data_dictionary/gold_codes.csv": {
+      "bytes": 56934,
+      "sha256": "19f3f9091926ef5563b208da66ba1f50b5fb5defacdcba4c0178404aef10c315"
+    },
+    "metadata/data_dictionary/gold_columns.csv": {
+      "bytes": 36213,
+      "sha256": "e9c42d787f1fbbca0d5c89348cfe75610c1f7c880690f42c6a101a5eccadde72"
+    },
+    "metadata/data_dictionary/gold_measures.csv": {
+      "bytes": 15094,
+      "sha256": "3c3e72fa466a9fe0c4a13cd2ba6cfb344a9042cfd0d7c6ab1447e88a7c124f65"
+    },
+    "metadata/data_dictionary/shared_code_map.csv": {
+      "bytes": 5007,
+      "sha256": "2cae0f406fe9fdbca27a2dfa3ec4bb38904f0d7ed80532ccabbdda9ab0037ebf"
+    },
+    "metadata/data_dictionary/shared_silver_columns.csv": {
+      "bytes": 2644,
+      "sha256": "58c7eaf941a829e5ffd98c03414b59fb610c79a3bffc3db9fd835d431f0cf2a9"
+    },
+    "metadata/data_dictionary/silver_derived_columns.csv": {
+      "bytes": 12046,
+      "sha256": "26a97cbe7d3ba0f918a0270d6a753f5ad9d1fc94193d58fab6efdb68edd62645"
+    },
+    "metadata/data_dictionary/value_aliases.csv": {
+      "bytes": 673,
+      "sha256": "91a3dd0a56ac2c62aab3cdc7fcdf7817bca5c5e45eea64cce5ebb15ff3ee9310"
+    },
+    "metadata/data_dictionary/words.csv": {
+      "bytes": 1194,
+      "sha256": "ac17cbd64cf7d313e4b343c2fb8d5db1d8520572519627368e83f8271bb4af23"
+    },
+    "metadata/feature_dictionary/05_geospatial/semantic_contract.json": {
+      "bytes": 21310,
+      "sha256": "819e47914b6e4aaaae898f0a6f0015070fc0f7d3deccd3e3ee3b375710b7d9e6"
+    },
+    "metadata/feature_dictionary/inspection_training/contract.json": {
+      "bytes": 9991,
+      "sha256": "ec642f27cabac78dc0f85a77ae38d6a9bd76dc85486b569e148292a26fe3afd8"
+    },
+    "metadata/lineage/baseline_3dda023.json": {
+      "bytes": 2893,
+      "sha256": "67eff4e00af7a36999f6bb6bca1a39f0d68fbebb68f204ea1b11b53cb88d3188"
+    },
+    "metadata/lineage/shared_columns.csv": {
+      "bytes": 12683,
+      "sha256": "637bb7aa015967af0d9fd08bf88d4304009a421cbdce970b60ea0415db2a1a05"
+    },
+    "metadata/model_catalog/gold_tables.json": {
+      "bytes": 5236,
+      "sha256": "dd8e73c13d76a1fd7ecd0a60dabac458859fa40ab32381400a4f2fff390582b4"
+    },
+    "metadata/source_catalog/snapshot.json": {
+      "bytes": 487,
+      "sha256": "31b3265d0a487e485800bd37d2d4c4e9a64d62e0b550d27b35f510ac14d9951f"
+    },
+    "metadata/source_catalog/verification/area_columns.json.sha256": {
+      "bytes": 65,
+      "sha256": "7441605fe0fa6facfc13b615de89922412c08f79eac5a507e78d015a1bd33272"
+    },
+    "metadata/source_catalog/verification/business_licenses.csv.sha256": {
+      "bytes": 65,
+      "sha256": "023b9cae8ca91b6dbca565a660a5499774a89f6146a275157cdcaca9e8d0a3f7"
+    },
+    "metadata/source_catalog/verification/community_areas.geojson.sha256": {
+      "bytes": 65,
+      "sha256": "c4076f179791e65567d9412a93d13bd7c89ba217c7ab69334c6fc4ae6d17d50b"
+    },
+    "metadata/source_catalog/verification/download_manifest.csv": {
+      "bytes": 1148,
+      "sha256": "6cfd330af533e9e38ead24da908de16ebc7c6387389aa807ed0d39008922ed26"
+    },
+    "metadata/source_catalog/verification/food_columns.json.sha256": {
+      "bytes": 65,
+      "sha256": "0b415baf25bde0e2772fd8b9ef2458155cee2a00d109067aa7aa10a7d01f9746"
+    },
+    "metadata/source_catalog/verification/food_inspections.csv.sha256": {
+      "bytes": 65,
+      "sha256": "724fff93203f1d98f74c3c4354ae46b5797c3621d4b1caba5e506150068ff429"
+    },
+    "metadata/source_catalog/verification/license_columns.json.sha256": {
+      "bytes": 65,
+      "sha256": "51b91be33d4cee07a52c6c457417e3ad3eefd11928527625475a47ddb0337002"
+    },
+    "metadata/source_profiles.json": {
+      "bytes": 13393,
+      "sha256": "d2a00fa223c0ee181020c5363f3a85e8646728815bab2be643fa4540178f1842"
+    },
+    "metadata/standards/02_violation/violation_key_seed.csv": {
+      "bytes": 7354,
+      "sha256": "ad7c39fa8391f31089b2b49154abe1da6abd9b37a29bb8940e5f11d046e77049"
+    },
+    "reports/ai_ready/baseline_metrics.json": {
+      "bytes": 6961,
+      "sha256": "95c506fa4a7e5ee0a2718073aa18826feaf4e377c5bbedde37505d1ce1b79ef0"
+    },
+    "reports/ai_ready/baseline_metrics.md": {
+      "bytes": 1074,
+      "sha256": "c028d39fc68a99fe4537b616ce0db5401914dc6b1f1efbd960c649ee74d62b1e"
+    },
+    "reports/quality/baseline_changes.json": {
+      "bytes": 810,
+      "sha256": "dd4c49a1425ca63aa38c3abb16eef97aaa761b6702a8c0701b2f411938a01b69"
+    },
+    "reports/quality/gold_changes.json": {
+      "bytes": 273,
+      "sha256": "8c27e50bc95dbc18fd0bf17272eae14284d45e8acec9e505714d8792259cdab4"
+    },
+    "reports/quality/inspection_quality_report.json": {
+      "bytes": 611,
+      "sha256": "12d91b65173a080707023e28c9e7d6ea0b09d3bac10b751742b6b9face45c01d"
+    },
+    "reports/quality/model_validation.json": {
+      "bytes": 815,
+      "sha256": "1732d14acec4b760deb7451459ba8f40c24e295da318335af4eebb8d100c8d82"
+    },
+    "reports/quality/quality_comparison.csv": {
+      "bytes": 18698,
+      "sha256": "727045f01666caa331cbe7574529ee1644c37841c73b37f3ad1cb82dea2e3ab9"
+    },
+    "reports/quality/quality_comparison.md": {
+      "bytes": 5085,
+      "sha256": "9c72de121c74e3996d3b33c039e8b285798478d9ea3f8f1050969dbdeb87adfe"
+    },
+    "reports/quality/source_profile.csv": {
+      "bytes": 3912,
+      "sha256": "760ddffbf7f656dc525d7960e47cba406fe7d086a5600965021bf59ffc1066ed"
+    },
+    "reports/quality/transformation_examples.json": {
+      "bytes": 15243,
+      "sha256": "2a18f0ece59c5c578707bf0684c76192961e501601a8ce1ab69a57caf6da4a12"
+    },
+    "reports/quality/violations_reconciliation.json": {
+      "bytes": 1335,
+      "sha256": "cde372f057b6a62f812273a6e0bbd0e7cb0df7ab4b8b22b0bf2a6bfe988f0055"
+    }
+  },
+  "loaded_at": "2026-11-23T00:29:09Z",
+  "origin": {
+    "business_licenses": {
+      "rows": 1212132,
+      "sha256": "783354424BEBE4D367BD3A0F9CDC63A846FAE28D50580B9CCF89590D10CC61BB"
+    },
+    "community_areas": {
+      "rows": 77,
+      "sha256": "C4B9C42ADC19BACA0A9C6EE3E84B302D40073D3AD99EE3D8B101D5D8217B0D16"
+    },
+    "food_inspections": {
+      "rows": 318627,
+      "sha256": "B43BEB7FAE834A8698CA162004CAF2929CB2ECA7FF75C27B4DB6BF07AA103C98"
+    }
+  },
+  "pipeline_code_sha256": {
+    "metadata/data_dictionary/05_geospatial/column_contract.json": "e8748203e04a973f2069cb84ccd5252b1011cfcecade89be858b71291c1c9a83",
+    "metadata/data_dictionary/shared_code_map.csv": "2cae0f406fe9fdbca27a2dfa3ec4bb38904f0d7ed80532ccabbdda9ab0037ebf",
+    "metadata/data_dictionary/shared_silver_columns.csv": "58c7eaf941a829e5ffd98c03414b59fb610c79a3bffc3db9fd835d431f0cf2a9",
+    "metadata/data_dictionary/value_aliases.csv": "91a3dd0a56ac2c62aab3cdc7fcdf7817bca5c5e45eea64cce5ebb15ff3ee9310",
+    "metadata/feature_dictionary/05_geospatial/semantic_contract.json": "819e47914b6e4aaaae898f0a6f0015070fc0f7d3deccd3e3ee3b375710b7d9e6",
+    "metadata/feature_dictionary/inspection_training/contract.json": "ec642f27cabac78dc0f85a77ae38d6a9bd76dc85486b569e148292a26fe3afd8",
+    "metadata/lineage/baseline_3dda023.json": "67eff4e00af7a36999f6bb6bca1a39f0d68fbebb68f204ea1b11b53cb88d3188",
+    "metadata/source_catalog/snapshot.json": "31b3265d0a487e485800bd37d2d4c4e9a64d62e0b550d27b35f510ac14d9951f",
+    "requirements.txt": "5221901f46945921c7a285567675ee64ca1a1317ccdc1b2c5aefd1aca4930836",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/ai_ready/baseline.py": "c6aa1134b430a9527c3d0c757b2e9a0ef23d6f96dcf3f7509f9fea4a35b3fb55",
+    "src/ai_ready/build_inspection_training.py": "4dedb4d4e7b05902f5c57890e77afde79152e8910dda873801dedfe4464127f5",
+    "src/ai_ready/context_features.py": "66195cad828bdd9c9511e2cc941bcb8b2563583f9cbaa5f83c1854100af1f6e5",
+    "src/ai_ready/inspection_training.py": "598cf2e1e56f474ff918001046e25196a2e3a0dbc78935e59d48a802bec60bf8",
+    "src/bronze/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/bronze/build.py": "7f7603707e9e2484db4d75501938fb8fa2baad5d73c348a6a42107da8a45eabd",
+    "src/bronze/load_bronze.py": "e39c7b5c4a417e0cd20f26734037b7e570cae1be2ebf3e05ea6ba04d88f98dbd",
+    "src/bronze/paths.py": "206f551f28897470586936b1a3289187cdacb242faf12f536e17e4babfdff3c0",
+    "src/domains/01_inspection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/domains/01_inspection/ai_ready.py": "10b6850b60b271b605715051c4062ca7784e47a457ebbfb0cdf856ada97f0732",
+    "src/domains/01_inspection/common.py": "600382e7820de00b34c38d608632db6fffb67bfb3ecfb6a3b0e96f4b838170a6",
+    "src/domains/01_inspection/gold.py": "eaa052e00ec1d36982f7615a5461fd59bdd22e5705a3fa3af15053da081117da",
+    "src/domains/01_inspection/quality.py": "002726228f4829094cfd7ee93fe79cc4407a9b91575bc53a9232867b04a95986",
+    "src/domains/01_inspection/silver.py": "70c76ae8bb324dc23c9a86c5c97f93dd2421ffa31f384d87b66c72a73e96c64d",
+    "src/domains/02_violation/__init__.py": "92811a25ea45563e1a982b6d81d3141344c6cf4c28f7dc79782e973cee0de9d0",
+    "src/domains/02_violation/bronze.py": "2d0b812b475d6eef52c4bfa5b3154fb600ef0a0cca79f1d083696e513d913163",
+    "src/domains/02_violation/build_analysis_mart.py": "6fb942678659895c3e71167bd6fcc5a105c6be7616bcc795dcdc86b0e2a6f8a3",
+    "src/domains/02_violation/export_shared_sample.py": "b7b5fecf2834f01fbc5afe45cb28f173c7c48925618041696c52078836002d1f",
+    "src/domains/02_violation/gold.py": "16fb3e39a8f7e430dbbde3a9e9a2b7db124888ab78b330300b65248ea57b13a9",
+    "src/domains/02_violation/profiling.py": "2d00ec8913cc30cc366b8c05d47278ab79826e389d0ce52146852982005ad10f",
+    "src/domains/02_violation/quality.py": "f74a63c7a3d7a92e7022f22bc5f3c190a1a026b624357a217c85c17ff8d0dfba",
+    "src/domains/02_violation/reconciliation.py": "dd984b220d30c7d1698a9391c466e0713667889e1cb40b8be04cc5c10f9e6cae",
+    "src/domains/02_violation/runner.py": "ecd20eaf17c1e9178c317bebd06e3993d85a240a1382cf78d96833760d1cacd9",
+    "src/domains/02_violation/silver.py": "af3c8c6ce63b7ce0661ed38f2e8e428b30585bf6b4fb902ea868458ab195b598",
+    "src/domains/03_repeat_inspection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/domains/03_repeat_inspection/build_inspection_marts.py": "b6212a4f50c8bede5ab19c748e64fdd6e8a0ad6afeb0e9715124e571538ee4ea",
+    "src/domains/03_repeat_inspection/inspection_mart_report.py": "a5b124b4460bd41420a0fc61bf318dc903e392e5d03858d30b645eecf5a43c19",
+    "src/domains/03_repeat_inspection/violation_inputs.py": "e1fee032cd43335b6848f8a9bfa43510e7b327d5cabafb8ea41562b8c7d87c23",
+    "src/domains/04_license/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/domains/04_license/config.py": "e6d7afe718b192dcda73261d995c0ea7dfa1640e3bc104149d35dd3d8862f44c",
+    "src/domains/04_license/modeling.py": "cb7248e3ab979e9db75e6d41b9d653b9f72948a0eb1a2c58fd9fe60f8e628405",
+    "src/domains/04_license/normalization.py": "53f587228ccd1684b5e74443ddf5d75ecdb805a63eeb3512f473c85aef6e5e11",
+    "src/domains/04_license/pipeline_io.py": "1197d8195c5f361f81af4e228efe247294b5e20156adbaf50b91ae6bfcbd319f",
+    "src/domains/05_geospatial/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/domains/05_geospatial/geographic_ai_ready.py": "e8afce81902b0332530babeab1cd80607de3e9a1b9390c2ce2c64dc4dad8d8f7",
+    "src/domains/05_geospatial/geographic_boundary.py": "ad1f5b78f00ca2bde330d4daa2ab372a1939015e41adb7b70e9ad34aa3763ed5",
+    "src/domains/05_geospatial/geographic_gold.py": "5cd235d723e06b03f34766b288d92bf4f197347b2f8e4a4125596c16d1757610",
+    "src/domains/05_geospatial/geographic_integration.py": "a36f73d2a2789d846b12652601c7bd07dc6199283871c5357cb6e1c9ad208b8b",
+    "src/domains/05_geospatial/geographic_medallion.py": "432136dacfb307dd9eb3fb1c18259638113d390735edc5bf7aa306b86c9155d0",
+    "src/domains/05_geospatial/geographic_shared.py": "1f745e79d3c0de459cd2208478a6a562c894f76d43bb012b4b2dfd7caef6c920",
+    "src/domains/05_geospatial/silver_spatial.py": "6bd8f70ff5a5170a186efb3528a9114d50ed00dc6b3b10bd0e2d63feb64ba969",
+    "src/domains/05_geospatial/silver_violations.py": "e8dfbf0379720ad3d701a8094938e0b32b0c5bf5a61ef2dfbf5b6abe68a08a68",
+    "src/gold/build_dimensions.py": "173a3d1f98aec44aba05c1e3a827f90de8d4976f9d8ab7aef32d2211a3228952",
+    "src/gold/standardize.py": "5952f18bc0e907487964c13f27eda1e615995d165abe07cb860f54966f1eb26c",
+    "src/gold/validate.py": "793e05694a6d964e59bbee6d876741802fc657f1f37542f7373882ba0f1e5e7c",
+    "src/ingestion/restore_origin.py": "ef14cc9acfe6037d870fedc60024b0d1119c5d5e0acf23265f6809f14c1c38c8",
+    "src/ingestion/snapshot.py": "2912f5a028070dc068bd95fc945ca0d8d14ee3a7066a1980766d33381dc9e05e",
+    "src/pipeline.py": "6ac2a7f62f20d519d7d920fed2cfa8acc51c040046f5304c131d416450150afa",
+    "src/profiling/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/profiling/current.py": "bbc5b2b74302725e2a956852290c46ecdcebd48b0c810ba90e2cb6c76005ebb3",
+    "src/silver/__init__.py": "55f83ab12c555245ff2a3f04a8fcc742d63785db9ff8e0b4d2232683ace9dd39",
+    "src/silver/build.py": "47268dd6b1a535d2bbfb49dcf027579b50b91ed92d7e715e1e77b0b3d24227d4",
+    "src/silver/quality.py": "0892008a1e6cdfc52df8707a5e1ba9d202ad15b4bad12c614525aab25d42e913",
+    "src/silver/shared_dictionary.py": "93fafcb0018c30c0fb284905c65a0ae68d12515583263355698ae93f5a973c26"
+  },
+  "training_release": "data/ai_ready/inspection_training/4066071a711d987dd02c",
+  "version": 2
+}

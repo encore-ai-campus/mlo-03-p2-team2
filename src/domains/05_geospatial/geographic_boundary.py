@@ -9,7 +9,7 @@ import pyarrow as pa
 import shapely
 from shapely.geometry import shape
 
-from silver_spatial import assign_community_areas
+from .silver_spatial import assign_community_areas
 
 
 BOUNDARY_FIELDS = ("the_geom", "AREA_NUMBE", "COMMUNITY", "AREA_NUM_1", "SHAPE_AREA", "SHAPE_LEN")

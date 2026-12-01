@@ -1,0 +1,66 @@
+dataset,column,rows,bronze_type,missing_count,missing_percent,distinct_count
+food_inspections,Inspection ID,318627,string,0,0.0,318627
+food_inspections,DBA Name,318627,string,0,0.0,35311
+food_inspections,AKA Name,318627,string,2425,0.761078,33601
+food_inspections,License #,318627,string,19,0.005963,49385
+food_inspections,Facility Type,318627,string,5358,1.68159,528
+food_inspections,Risk,318627,string,88,0.027619,5
+food_inspections,Address,318627,string,3,0.000942,33358
+food_inspections,City,318627,string,184,0.057748,97
+food_inspections,State,318627,string,76,0.023852,8
+food_inspections,Zip,318627,string,42,0.013182,142
+food_inspections,Inspection Date,318627,string,0,0.0,4251
+food_inspections,Inspection Type,318627,string,1,0.000314,111
+food_inspections,Results,318627,string,0,0.0,7
+food_inspections,Violations,318627,string,90022,28.253098,226851
+food_inspections,Latitude,318627,string,1065,0.334247,18996
+food_inspections,Longitude,318627,string,1065,0.334247,18996
+food_inspections,Location,318627,string,1065,0.334247,18996
+business_licenses,ID,1212132,string,0,0.0,1211880
+business_licenses,LICENSE ID,1212132,string,0,0.0,1212132
+business_licenses,ACCOUNT NUMBER,1212132,string,0,0.0,197767
+business_licenses,SITE NUMBER,1212132,string,0,0.0,544
+business_licenses,LEGAL NAME,1212132,string,0,0.0,194473
+business_licenses,DOING BUSINESS AS NAME,1212132,string,0,0.0,224197
+business_licenses,ADDRESS,1212132,string,0,0.0,199590
+business_licenses,CITY,1212132,string,0,0.0,2457
+business_licenses,STATE,1212132,string,12,0.00099,57
+business_licenses,ZIP CODE,1212132,string,329,0.027142,3583
+business_licenses,WARD,1212132,string,91846,7.577228,51
+business_licenses,PRECINCT,1212132,string,93914,7.747836,79
+business_licenses,WARD PRECINCT,1212132,string,91226,7.526078,2761
+business_licenses,POLICE DISTRICT,1212132,string,92200,7.606432,33
+business_licenses,COMMUNITY AREA,1212132,string,99589,8.216019,79
+business_licenses,COMMUNITY AREA NAME,1212132,string,99655,8.221464,78
+business_licenses,NEIGHBORHOOD,1212132,string,100632,8.302066,99
+business_licenses,LICENSE CODE,1212132,string,0,0.0,152
+business_licenses,LICENSE DESCRIPTION,1212132,string,0,0.0,152
+business_licenses,BUSINESS ACTIVITY ID,1212132,string,549101,45.300429,4146
+business_licenses,BUSINESS ACTIVITY,1212132,string,549101,45.300429,4146
+business_licenses,LICENSE NUMBER,1212132,string,1,8.2e-05,350804
+business_licenses,APPLICATION TYPE,1212132,string,0,0.0,6
+business_licenses,APPLICATION CREATED DATE,1212132,string,929252,76.662608,6615
+business_licenses,APPLICATION REQUIREMENTS COMPLETE,1212132,string,18415,1.519224,7037
+business_licenses,PAYMENT DATE,1212132,string,22685,1.871496,9067
+business_licenses,CONDITIONAL APPROVAL,1212132,string,0,0.0,2
+business_licenses,LICENSE TERM START DATE,1212132,string,2719,0.224316,6448
+business_licenses,LICENSE TERM EXPIRATION DATE,1212132,string,170,0.014025,4042
+business_licenses,LICENSE APPROVED FOR ISSUANCE,1212132,string,56233,4.639181,8847
+business_licenses,DATE ISSUED,1212132,string,0,0.0,6463
+business_licenses,LICENSE STATUS,1212132,string,0,0.0,5
+business_licenses,LICENSE STATUS CHANGE DATE,1212132,string,1131478,93.346104,6152
+business_licenses,SSA,1212132,string,896360,73.949042,54
+business_licenses,LATITUDE,1212132,string,93498,7.713516,87113
+business_licenses,LONGITUDE,1212132,string,93498,7.713516,87112
+business_licenses,LOCATION,1212132,string,93498,7.713516,87113
+community_areas,type,77,string,0,0.0,1
+community_areas,geometry,77,string,0,0.0,77
+community_areas,:id,77,string,0,0.0,77
+community_areas,:version,77,string,0,0.0,77
+community_areas,:created_at,77,string,0,0.0,1
+community_areas,:updated_at,77,string,0,0.0,1
+community_areas,area_numbe,77,string,0,0.0,77
+community_areas,community,77,string,0,0.0,77
+community_areas,area_num_1,77,string,0,0.0,77
+community_areas,shape_area,77,string,0,0.0,77
+community_areas,shape_len,77,string,0,0.0,77

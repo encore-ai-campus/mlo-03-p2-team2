@@ -1,6 +1,8 @@
 """Column and type contract for the three shared Silver tables."""
 
 import csv
+import pyarrow as pa
+import pyarrow.parquet as pq
 from collections import defaultdict
 import re
 from pathlib import Path
@@ -69,3 +71,25 @@ def load_shared_codes(root, columns):
     if lookups.keys() != expected:
         raise ValueError(f"Missing shared code mappings: {expected.difference(lookups)}")
     return lookups
+
+
+TYPE_CHECKS = {
+    "string": lambda dtype: pa.types.is_string(dtype) or pa.types.is_large_string(dtype),
+    "date": pa.types.is_date32,
+    "float64": pa.types.is_float64,
+    "int64": pa.types.is_int64,
+}
+
+
+def verify_schema(path, fields):
+    schema = pq.read_schema(path)
+    types = {row["target_column"]: row["type"] for row in fields}
+    types["source_row_num"] = "int64"
+    if len(schema.names) != len(types) or set(schema.names) != types.keys():
+        raise ValueError(f"{path.name}: columns differ from the shared dictionary")
+    for field in schema:
+        expected = types[field.name]
+        if not TYPE_CHECKS[expected](field.type):
+            raise ValueError(f"{path.name}: {field.name} must be {expected}, got {field.type}")
+
+

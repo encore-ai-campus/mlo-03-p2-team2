@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "source_inspection_license_without_dimension_rows": 15724,
+  "foreign_key_policy": "source_license_number_text retains the source; unknown is used only for a missing FK",
+  "gold_facts": 7,
+  "gold_dimensions": 9,
+  "regional_month_year_marts": 6
+}

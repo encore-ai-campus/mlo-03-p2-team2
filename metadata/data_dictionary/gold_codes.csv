@@ -1,0 +1,437 @@
+table,column,code,meaning,implementation_status,decision_id
+dim_result,result_cd,BUSINESS NOT LOCATED,BUSINESS NOT LOCATED,applied,GOLD-03
+dim_result,result_cd,FAIL,FAIL,applied,GOLD-03
+dim_result,result_cd,NO ENTRY,NO ENTRY,applied,GOLD-03
+dim_result,result_cd,NOT READY,NOT READY,applied,GOLD-03
+dim_result,result_cd,OUT OF BUSINESS,OUT OF BUSINESS,applied,GOLD-03
+dim_result,result_cd,PASS,PASS,applied,GOLD-03
+dim_result,result_cd,PASS W/ CONDITIONS,PASS W/ CONDITIONS,applied,GOLD-03
+dim_risk_level,risk_level_cd,ALL,ALL,applied,GOLD-03
+dim_risk_level,risk_level_cd,RISK_1,RISK 1,applied,GOLD-03
+dim_risk_level,risk_level_cd,RISK_2,RISK 2,applied,GOLD-03
+dim_risk_level,risk_level_cd,RISK_3,RISK 3,applied,GOLD-03
+dim_violation,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+dim_violation,code_system_version,pre_2018-07-01,2018-07-01 이전 분류 체계,applied,GOLD-03
+dim_violation,violation_cd,1,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,10,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,11,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,12,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,13,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,14,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,15,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,16,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,17,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,18,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,19,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,2,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,20,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,21,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,22,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,23,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,24,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,25,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,26,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,27,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,28,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,29,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,3,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,30,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,31,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,32,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,33,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,34,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,35,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,36,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,37,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,38,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,39,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,4,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,40,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,41,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,42,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,43,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,44,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,45,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,46,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,47,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,48,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,49,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,5,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,50,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,51,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,52,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,53,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,54,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,55,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,56,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,57,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,58,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,59,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,6,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,60,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,61,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,62,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,63,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,64,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,7,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,70,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,8,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+dim_violation,violation_cd,9,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+02_fact_inspection_violation,code_system_version,pre_2018-07-01,2018-07-01 이전 분류 체계,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,1,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,10,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,11,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,12,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,13,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,14,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,15,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,16,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,17,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,18,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,19,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,2,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,20,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,21,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,22,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,23,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,24,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,25,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,26,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,27,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,28,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,29,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,3,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,30,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,31,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,32,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,33,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,34,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,35,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,36,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,37,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,38,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,39,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,4,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,40,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,41,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,42,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,43,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,44,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,45,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,46,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,47,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,48,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,49,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,5,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,50,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,51,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,52,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,53,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,54,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,55,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,56,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,57,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,58,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,59,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,6,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,60,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,61,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,62,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,63,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,64,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,7,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,70,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,8,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+02_fact_inspection_violation,violation_cd,9,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_reinspection,base_result_cd,FAIL,FAIL,applied,GOLD-03
+03_fact_reinspection,followup_result_cd,FAIL,FAIL,applied,GOLD-03
+03_fact_reinspection,followup_result_cd,NO ENTRY,NO ENTRY,applied,GOLD-03
+03_fact_reinspection,followup_result_cd,NOT READY,NOT READY,applied,GOLD-03
+03_fact_reinspection,followup_result_cd,OUT OF BUSINESS,OUT OF BUSINESS,applied,GOLD-03
+03_fact_reinspection,followup_result_cd,PASS,PASS,applied,GOLD-03
+03_fact_reinspection,followup_result_cd,PASS W/ CONDITIONS,PASS W/ CONDITIONS,applied,GOLD-03
+03_fact_reinspection,reinspection_match_status_cd,ambiguous_same_day,기준 또는 연결할 날짜에 복수 점검이 있어 유일한 순서를 정할 수 없음,applied,GOLD-03
+03_fact_reinspection,reinspection_match_status_cd,insufficient_observation,기준일 뒤 30일을 모두 확인하기 전에 원천 관측 기간이 종료됨,applied,GOLD-03
+03_fact_reinspection,reinspection_match_status_cd,matched,정의된 1~30일 내 재점검 유형의 후속 점검을 유일하게 연결,applied,GOLD-03
+03_fact_reinspection,reinspection_match_status_cd,missing_license,면허번호가 없어 같은 면허 이력을 연결할 수 없음,applied,GOLD-03
+03_fact_reinspection,reinspection_match_status_cd,not_observed,30일 구간을 관측했으나 조건을 만족하는 재점검이 관측되지 않음,applied,GOLD-03
+03_fact_reinspection,reinspection_window_cd,within_30_days,기준일 다음 날부터 30일 이내,applied,GOLD-03
+03_fact_repeat_violation,base_result_cd,FAIL,FAIL,applied,GOLD-03
+03_fact_repeat_violation,base_result_cd,PASS,PASS,applied,GOLD-03
+03_fact_repeat_violation,base_result_cd,PASS W/ CONDITIONS,PASS W/ CONDITIONS,applied,GOLD-03
+03_fact_repeat_violation,followup_result_cd,FAIL,FAIL,applied,GOLD-03
+03_fact_repeat_violation,followup_result_cd,PASS,PASS,applied,GOLD-03
+03_fact_repeat_violation,followup_result_cd,PASS W/ CONDITIONS,PASS W/ CONDITIONS,applied,GOLD-03
+03_fact_repeat_violation,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,1,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,10,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,11,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,12,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,13,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,14,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,15,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,16,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,17,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,18,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,19,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,2,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,20,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,21,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,22,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,23,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,24,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,25,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,26,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,27,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,28,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,29,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,3,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,30,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,31,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,32,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,33,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,34,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,35,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,36,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,37,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,38,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,39,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,4,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,40,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,41,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,42,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,43,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,44,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,45,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,46,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,47,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,48,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,49,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,5,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,50,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,51,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,52,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,53,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,54,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,55,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,56,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,57,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,58,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,59,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,6,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,60,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,61,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,62,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,63,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,64,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,7,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,8,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,violation_cd,9,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+03_fact_repeat_violation,base_violation_parse_status_cd,parsed,승인 위반 코드가 있고 격리된 조각 없이 파싱 완료,applied,GOLD-03
+03_fact_repeat_violation,base_violation_parse_status_cd,partial,승인 코드와 격리되거나 해석하지 못한 원문이 함께 있음,applied,GOLD-03
+03_fact_repeat_violation,followup_violation_parse_status_cd,missing,missing,applied,GOLD-03
+03_fact_repeat_violation,followup_violation_parse_status_cd,parsed,승인 위반 코드가 있고 격리된 조각 없이 파싱 완료,applied,GOLD-03
+03_fact_repeat_violation,followup_violation_parse_status_cd,partial,승인 코드와 격리되거나 해석하지 못한 원문이 함께 있음,applied,GOLD-03
+03_fact_repeat_violation,followup_violation_parse_status_cd,unparsed,unparsed,applied,GOLD-03
+03_fact_repeat_violation,comparison_status_cd,ambiguous_same_day,기준 또는 연결할 날짜에 복수 점검이 있어 유일한 순서를 정할 수 없음,applied,GOLD-03
+03_fact_repeat_violation,comparison_status_cd,base_violations_unconfirmed,기준 점검의 위반 원문이 없거나 파싱이 완료되지 않아 비교 불가,applied,GOLD-03
+03_fact_repeat_violation,comparison_status_cd,comparable,비교 가능한 기준·후속 결과 및 파싱 완료 위반 기록,applied,GOLD-03
+03_fact_repeat_violation,comparison_status_cd,followup_violations_unconfirmed,후속 점검의 위반 원문이 없거나 파싱이 완료되지 않아 비교 불가,applied,GOLD-03
+03_fact_repeat_violation,comparison_status_cd,no_followup,관측 범위에 후속 점검 없음,applied,GOLD-03
+04_fact_inspection_license_match,match_status_cd,MISSING_LICENSE_NUMBER,점검의 면허번호가 공란 또는 무효 센티널,applied,GOLD-03
+04_fact_inspection_license_match,match_status_cd,MULTIPLE_MATCHES,유효기간 후보 여러 건으로 연결 미확정,applied,GOLD-03
+04_fact_inspection_license_match,match_status_cd,NO_LICENSE_NUMBER_MATCH,원천 면허번호가 인허가 차원에 없음,applied,GOLD-03
+04_fact_inspection_license_match,match_status_cd,NO_VALID_PERIOD,면허번호는 있으나 점검일을 포함한 정상 기간 후보 없음,applied,GOLD-03
+04_fact_inspection_license_match,match_status_cd,UNIQUE_MATCH,유효기간 후보 1건,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,BUSINESS NOT LOCATED,BUSINESS NOT LOCATED,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,FAIL,FAIL,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,NO ENTRY,NO ENTRY,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,NOT READY,NOT READY,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,OUT OF BUSINESS,OUT OF BUSINESS,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,PASS,PASS,applied,GOLD-03
+04_fact_inspection_license_match,result_cd,PASS W/ CONDITIONS,PASS W/ CONDITIONS,applied,GOLD-03
+04_fact_license_event,application_cd,C_CAPA,C CAPA,applied,GOLD-03
+04_fact_license_event,application_cd,C_EXPA,C EXPA,applied,GOLD-03
+04_fact_license_event,application_cd,C_LOC,C LOC,applied,GOLD-03
+04_fact_license_event,application_cd,C_SBA,C SBA,applied,GOLD-03
+04_fact_license_event,application_cd,ISSUE,ISSUE,applied,GOLD-03
+04_fact_license_event,application_cd,RENEW,RENEW,applied,GOLD-03
+04_fact_license_event,recorded_status_cd,AAC,AAC,applied,GOLD-03
+04_fact_license_event,recorded_status_cd,AAI,AAI,applied,GOLD-03
+04_fact_license_event,recorded_status_cd,INQ,INQ,applied,GOLD-03
+04_fact_license_event,recorded_status_cd,REA,REA,applied,GOLD-03
+04_fact_license_event,recorded_status_cd,REV,REV,applied,GOLD-03
+05_fact_inspection_area,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_inspection_area,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_inspection_area,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_inspection_area_period_month,period_grain_cd,MONTH,MONTH,applied,GOLD-03
+05_fact_inspection_area_period_month,community_area_match_status_cd,INVALID_COORDINATES,INVALID COORDINATES,applied,GOLD-03
+05_fact_inspection_area_period_month,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_inspection_area_period_month,community_area_match_status_cd,MULTIPLE_BOUNDARIES,MULTIPLE BOUNDARIES,applied,GOLD-03
+05_fact_inspection_area_period_month,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_inspection_area_period_month,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_inspection_area_period_year,period_grain_cd,YEAR,YEAR,applied,GOLD-03
+05_fact_inspection_area_period_year,community_area_match_status_cd,INVALID_COORDINATES,INVALID COORDINATES,applied,GOLD-03
+05_fact_inspection_area_period_year,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_inspection_area_period_year,community_area_match_status_cd,MULTIPLE_BOUNDARIES,MULTIPLE BOUNDARIES,applied,GOLD-03
+05_fact_inspection_area_period_year,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_inspection_area_period_year,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_violation_area_period_month,period_grain_cd,MONTH,MONTH,applied,GOLD-03
+05_fact_violation_area_period_month,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_violation_area_period_month,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_violation_area_period_month,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_violation_area_period_month,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+05_fact_violation_area_period_month,code_system_version,pre_2018-07-01,2018-07-01 이전 분류 체계,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,1,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,10,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,11,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,12,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,13,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,14,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,15,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,16,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,17,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,18,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,19,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,2,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,20,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,21,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,22,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,23,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,24,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,25,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,26,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,27,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,28,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,29,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,3,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,30,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,31,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,32,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,33,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,34,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,35,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,36,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,37,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,38,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,39,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,4,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,40,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,41,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,42,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,43,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,44,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,45,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,46,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,47,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,48,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,49,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,5,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,50,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,51,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,52,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,53,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,54,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,55,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,56,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,57,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,58,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,59,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,6,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,60,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,61,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,62,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,63,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,64,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,7,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,70,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,8,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_month,violation_cd,9,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,period_grain_cd,YEAR,YEAR,applied,GOLD-03
+05_fact_violation_area_period_year,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_violation_area_period_year,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_violation_area_period_year,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_violation_area_period_year,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+05_fact_violation_area_period_year,code_system_version,pre_2018-07-01,2018-07-01 이전 분류 체계,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,1,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,10,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,11,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,12,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,13,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,14,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,15,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,16,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,17,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,18,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,19,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,2,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,20,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,21,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,22,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,23,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,24,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,25,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,26,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,27,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,28,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,29,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,3,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,30,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,31,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,32,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,33,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,34,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,35,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,36,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,37,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,38,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,39,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,4,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,40,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,41,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,42,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,43,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,44,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,45,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,46,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,47,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,48,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,49,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,5,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,50,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,51,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,52,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,53,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,54,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,55,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,56,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,57,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,58,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,59,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,6,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,60,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,61,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,62,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,63,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,64,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,7,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,70,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,8,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_area_period_year,violation_cd,9,해당 코드 체계의 위반 코드. dim_violation의 버전별 설명 참조,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,period_grain_cd,MONTH,MONTH,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,community_area_match_status_cd,INVALID_COORDINATES,INVALID COORDINATES,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,community_area_match_status_cd,MULTIPLE_BOUNDARIES,MULTIPLE BOUNDARIES,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+05_fact_violation_coverage_area_period_month,code_system_version,pre_2018-07-01,2018-07-01 이전 분류 체계,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,period_grain_cd,YEAR,YEAR,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,community_area_match_status_cd,INVALID_COORDINATES,INVALID COORDINATES,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,community_area_match_status_cd,MISSING_COORDINATES,좌표 공란,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,community_area_match_status_cd,MULTIPLE_BOUNDARIES,MULTIPLE BOUNDARIES,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,community_area_match_status_cd,OUTSIDE_BOUNDARY,OUTSIDE BOUNDARY,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,community_area_match_status_cd,UNIQUE_AREA,유일한 지역에 배정,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,code_system_version,2018-07-01,2018-07-01 분류 체계,applied,GOLD-03
+05_fact_violation_coverage_area_period_year,code_system_version,pre_2018-07-01,2018-07-01 이전 분류 체계,applied,GOLD-03

@@ -1,0 +1,22 @@
+{
+  "decision_rows": 273488,
+  "excluded_quality_rows": 0,
+  "gold_rows": 318627,
+  "quality_rule_counts": {
+    "conflicting_inspection_key": 0,
+    "exact_duplicate": 0,
+    "invalid_inspection_date": 0,
+    "invalid_inspection_key": 0,
+    "invalid_latitude": 0,
+    "invalid_longitude": 0,
+    "missing_facility_type": 5358,
+    "missing_inspection_type": 1,
+    "missing_result_cd": 0,
+    "missing_risk_level_cd": 88,
+    "review_risk_level_cd": 90,
+    "unmapped_result_cd": 0,
+    "unmapped_risk_level_cd": 0
+  },
+  "reporting_end_inclusive": "2026-11-18",
+  "reporting_start_inclusive": "2010-01-04"
+}

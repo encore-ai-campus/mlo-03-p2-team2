@@ -1,0 +1,32 @@
+{
+  "dimension_rows": {
+    "community_area": 78,
+    "date": 8175,
+    "establishment": 283880,
+    "facility_type": 473,
+    "inspection_type": 99,
+    "license": 350804,
+    "result": 7,
+    "risk_level": 5,
+    "violation": 110
+  },
+  "fact_rows": {
+    "01_fact_inspection": 318627,
+    "02_fact_inspection_violation": 1029281,
+    "03_fact_reinspection": 61344,
+    "03_fact_repeat_violation": 444768,
+    "04_fact_inspection_license_match": 318627,
+    "04_fact_license_event": 1212132,
+    "05_fact_inspection_area": 318627
+  },
+  "foreign_key_missing": 0,
+  "measures": {
+    "decision_count_num": 273488,
+    "fail_count_num": 61344,
+    "inspection_count_num": 318627
+  },
+  "nonblank_original_text_mismatches": 0,
+  "primary_key_duplicates": 0,
+  "regional_grains_separated": true,
+  "status": "PASS"
+}

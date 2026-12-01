@@ -9,6 +9,7 @@ import pytest
 
 from src.ai_ready import build_inspection_training as pipeline
 from src.ai_ready import inspection_training as training
+from src.ingestion import snapshot
 
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -47,8 +48,8 @@ def recurrence(base, followup, code, repeat_flag, status="comparable"):
 
 @pytest.fixture
 def repository(tmp_path):
-    paths = [pipeline.CONTRACT, pipeline.RECONCILIATION, pipeline.ORIGIN_03, pipeline.ORIGIN_04,
-             *pipeline.CHECKSUMS, pipeline.INSPECTIONS, pipeline.VIOLATIONS, pipeline.QUARANTINE, pipeline.RECURRENCE]
+    paths = [pipeline.CONTRACT, pipeline.RECONCILIATION, pipeline.INSPECTIONS, pipeline.VIOLATIONS,
+             pipeline.QUARANTINE, pipeline.RECURRENCE, pipeline.CONTEXT_AREA, pipeline.CONTEXT_LICENSES]
     for relative in paths:
         (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
     copyfile(PROJECT / pipeline.CONTRACT, tmp_path / pipeline.CONTRACT)
@@ -63,7 +64,7 @@ def repository(tmp_path):
     missing_license = inspection("missing", None, "2025-01-01", "PASS", 8)
     rows = [old, prior, same_day, base, followup, crossing, boundary, missing_license]
     source_records = [
-        {"inspection_id": record["inspection_key"], "source_row_num": record["source_row_num"], "violation_code": code}
+        {"inspection_key": record["inspection_key"], "source_row_num": record["source_row_num"], "violation_cd": code}
         for record, codes in ((old, ("55",)), (prior, ("47", "47")), (same_day, ("55",)),
                               (base, ("47", "55")), (followup, ("47",)), (crossing, ("47",)), (boundary, ("47",)))
         for code in codes
@@ -72,9 +73,16 @@ def repository(tmp_path):
         recurrence(base, followup, "47", True), recurrence(base, followup, "55", False),
         recurrence(crossing, boundary, "47", True), recurrence(boundary, None, "47", None, "no_followup"),
     ]
+    for row in rows:
+        row.update(facility_type='RESTAURANT', risk_level_cd='RISK_1', inspection_type='CANVASS')
     pq.write_table(pa.Table.from_pylist(rows), tmp_path / pipeline.INSPECTIONS)
+    pq.write_table(pa.table({'inspection_key':[r['inspection_key'] for r in rows],
+                             'community_area_key':['region:1']*len(rows)}), tmp_path / pipeline.CONTEXT_AREA)
+    pq.write_table(pa.table({'license_number_key':pa.array([],pa.string()),
+                             'issued_dtm':pa.array([],pa.date32()),'term_start_dtm':pa.array([],pa.date32()),
+                             'term_end_dtm':pa.array([],pa.date32())}), tmp_path / pipeline.CONTEXT_LICENSES)
     pq.write_table(pa.Table.from_pylist(source_records), tmp_path / pipeline.VIOLATIONS)
-    pq.write_table(pa.Table.from_pylist([{"inspection_id": "prior", "source_row_num": 2}]), tmp_path / pipeline.QUARANTINE)
+    pq.write_table(pa.Table.from_pylist([{"inspection_key": "prior", "source_row_num": 2}]), tmp_path / pipeline.QUARANTINE)
     gold = pa.Table.from_pylist(pairs).replace_schema_metadata({
         "source_sha256": SOURCE_SHA, "violation_source": "domain02",
     })
@@ -84,14 +92,11 @@ def repository(tmp_path):
             "status": "PASS", "issues": {}, "origin_sha256": SOURCE_SHA,
             "counts": {"bronze_inspections": len(rows), "accepted": len(source_records), "quarantined": 1},
         }),
-        (pipeline.ORIGIN_03, {"sha256": SOURCE_SHA, "logical_row_count": len(rows)}),
-        (pipeline.ORIGIN_04, {"entries": [{"table": "food_inspections", "source_sha256": SOURCE_SHA, "row_count": len(rows)}]}),
     ):
         (tmp_path / relative).write_text(json.dumps(value), encoding="utf-8")
-    for manifest, files in pipeline.CHECKSUMS.items():
-        (tmp_path / manifest).write_text(
-            "".join(f"{pipeline.sha256(tmp_path / path)}  {path.as_posix()}\n" for path in files), encoding="utf-8",
-        )
+    snapshot.record(tmp_path, {'loaded_at':'2026-11-23T00:29:09Z',
+                               'origin':{'food_inspections':{'sha256':SOURCE_SHA,'rows':len(rows)}}},
+                    paths=[tmp_path/path for path in paths])
     return tmp_path
 
 
@@ -136,7 +141,7 @@ def test_release_uses_only_earlier_history_and_observed_same_split_labels(reposi
 def test_rejects_input_from_different_published_snapshot(repository):
     with (repository / pipeline.VIOLATIONS).open("ab") as stream:
         stream.write(b"changed")
-    with pytest.raises(ValueError, match="Published Parquet SHA-256 mismatch"):
+    with pytest.raises(ValueError, match="Artifact changed"):
         pipeline.build(repository)
     assert not (repository / pipeline.OUTPUT).exists()
 

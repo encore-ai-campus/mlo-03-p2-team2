@@ -1,0 +1,27 @@
+{
+  "artifacts": {
+    "01_preinspection_failure.parquet": "75ba5cb8439888219881ee8ee91998e648b63f55fd659b3d5b42a3e8f9d09979",
+    "03_next_inspection_violation_recurrence.parquet": "c70bb3a874c9915d652232d28b346c8043a49856463c09752b5fdb2d294f6c15",
+    "validation_summary.json": "ccb696e69bfef6ec1a4373c2b1790248eff1b1434f6487ddc6e5cad0106d6480"
+  },
+  "lineage": {
+    "code_sha256": {
+      "build_inspection_training.py": "4dedb4d4e7b05902f5c57890e77afde79152e8910dda873801dedfe4464127f5",
+      "context_features.py": "66195cad828bdd9c9511e2cc941bcb8b2563583f9cbaa5f83c1854100af1f6e5",
+      "inspection_training.py": "598cf2e1e56f474ff918001046e25196a2e3a0dbc78935e59d48a802bec60bf8"
+    },
+    "input_sha256": {
+      "data/02_silver/02_violation/02_inspection_violations_quarantine.parquet": "646833d1a870d173e9949f4fad99fe7cfa1802ec12f5bdeb6c63aaa91efae9f6",
+      "data/02_silver/business_licenses.parquet": "a7f9f5c6d3cafa1c003c10d8a6f12a63ba932a8ee9de6c2c0283b9fdc3059b0b",
+      "data/02_silver/food_inspections.parquet": "ffefb29ec9efc059f1740bd8f57d9041af24143df598fc88f28b74bca04a5556",
+      "data/03_gold/facts/02_fact_inspection_violation.parquet": "29fe320a896d982a87718e986fca6554376c3b8176b5a085d3c34ebb9c8ba17e",
+      "data/03_gold/facts/03_fact_repeat_violation.parquet": "53d2e40a6383745942b5a7c3ec3d78d010d9bd99d9917f5a85c86a92a0535fd0",
+      "data/03_gold/facts/05_fact_inspection_area.parquet": "648c64702c3f8306463e8fbdecf741d3d33b347f7ee6a2063efbea3cf3ff98ce",
+      "metadata/feature_dictionary/inspection_training/contract.json": "ec642f27cabac78dc0f85a77ae38d6a9bd76dc85486b569e148292a26fe3afd8",
+      "reports/quality/violations_reconciliation.json": "cde372f057b6a62f812273a6e0bbd0e7cb0df7ab4b8b22b0bf2a6bfe988f0055"
+    },
+    "pyarrow_version": "26.0.1",
+    "source_sha256": "b43beb7fae834a8698ca162004caf2929cb2eca7ff75c27b4db6bf07aa103c98"
+  },
+  "release_id": "4066071a711d987dd02c"
+}

@@ -5,7 +5,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from geographic_medallion import check, sha256_file
+from .geographic_medallion import check, sha256_file
 
 
 INSPECTION_FIELDS = {

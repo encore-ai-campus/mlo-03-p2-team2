@@ -1,0 +1,25 @@
+{
+  "baseline_commit": "3dda023",
+  "new_dimensions": 9,
+  "new_facts": 7,
+  "old_dimensions": 9,
+  "old_facts": 9,
+  "reason": "Three mixed-grain regional aggregates become six marts and one inspection-level regional fact.",
+  "status": "PASS",
+  "training": {
+    "01_preinspection_failure.parquet": {
+      "existing_columns_values_equal": true,
+      "new_columns": 22,
+      "old_columns": 14,
+      "ordered_values_sha256": "e3448f41817cb03dd8fe3ed66ef7f1724ea964dad5c2d4ba83607dac72d76f32",
+      "rows": 273488
+    },
+    "03_next_inspection_violation_recurrence.parquet": {
+      "existing_columns_values_equal": true,
+      "new_columns": 28,
+      "old_columns": 20,
+      "ordered_values_sha256": "30303ff39214a48c4731d41dc5145c5d6cccaf4a59217c1863f496947e2a2369",
+      "rows": 287535
+    }
+  }
+}

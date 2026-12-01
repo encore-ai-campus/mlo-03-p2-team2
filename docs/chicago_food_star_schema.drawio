@@ -1,226 +1,234 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<mxfile host="app.diagrams.net" version="32.6.10" compressed="false">
-  <diagram id="license-star" name="04 인허가 · 구현 ERD">
-    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1320" pageHeight="655" math="0" shadow="0" background="#ffffff">
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram name="Inspection-License-Area" id="Inspection-License-Area">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" page="1" pageWidth="1500" pageHeight="1050">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="star-title" parent="1" value="04 인허가 기간 매칭 · Gold 스타 스키마" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Malgun Gothic;fontSize=35;fontStyle=1;fontColor=#183838;">
-          <mxGeometry x="36" y="22" width="1220" height="54" as="geometry" />
+        <mxCell id="inspection" value="&lt;b&gt;01_fact_inspection&lt;/b&gt;&lt;hr&gt;Grain / PK: inspection_key&lt;br&gt;FK: inspection_date_key, license_number_key&lt;br&gt;Measures: inspection / decision / fail counts" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="530" y="70" width="370" height="150" />
         </mxCell>
-        <mxCell id="star-caption" parent="1" value="점검 1건과 인허가 이력 1건의 행 단위를 유지하며 면허·사업장·날짜 차원을 공유합니다." vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Malgun Gothic;fontSize=18;fontStyle=0;fontColor=#496263;">
-          <mxGeometry x="38" y="79" width="1220" height="31" as="geometry" />
+        <mxCell id="facility" value="&lt;b&gt;dim_facility_type&lt;/b&gt;&lt;hr&gt;PK: facility_type_key&lt;br&gt;facility_type" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="30" y="30" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-match" parent="1" value="fact_inspection_license_match" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#d3ebe5;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="35" y="222" width="383" height="244" as="geometry" />
+        <mxCell id="inspection-facility-4" source="inspection" target="facility" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.15;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="fact-match-row-0" parent="fact-match" value="&lt;b&gt;Grain&lt;/b&gt;　점검 1건 · 318,627행" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="383" height="29.309" as="geometry" />
+        <mxCell id="itype" value="&lt;b&gt;dim_inspection_type&lt;/b&gt;&lt;hr&gt;PK: inspection_type_key&lt;br&gt;inspection_type" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="30" y="210" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-match-row-1" parent="fact-match" value="&lt;b&gt;PK&lt;/b&gt;　inspection_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="67.429" width="383" height="29.309" as="geometry" />
+        <mxCell id="inspection-itype-6" source="inspection" target="itype" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.35;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="fact-match-row-2" parent="fact-match" value="&lt;b&gt;FK&lt;/b&gt;　license_number_key · establishment_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="96.857" width="383" height="29.309" as="geometry" />
+        <mxCell id="risk" value="&lt;b&gt;dim_risk_level&lt;/b&gt;&lt;hr&gt;PK: risk_level_cd_key&lt;br&gt;risk_level_cd" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="30" y="390" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-match-row-3" parent="fact-match" value="&lt;b&gt;FK&lt;/b&gt;　date_key (점검일)" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="126.286" width="383" height="29.309" as="geometry" />
+        <mxCell id="inspection-risk-8" source="inspection" target="risk" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.55;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="fact-match-row-4" parent="fact-match" value="&lt;b&gt;선택 키&lt;/b&gt;　matched_license_event_id" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="155.714" width="383" height="29.309" as="geometry" />
+        <mxCell id="result" value="&lt;b&gt;dim_result&lt;/b&gt;&lt;hr&gt;PK: result_cd_key&lt;br&gt;result_cd" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="30" y="570" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-match-row-5" parent="fact-match" value="&lt;b&gt;측정값&lt;/b&gt;　candidate_count_num (기간 후보 수)" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="185.143" width="383" height="29.309" as="geometry" />
+        <mxCell id="inspection-result-10" source="inspection" target="result" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.7500000000000001;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="fact-match-row-6" parent="fact-match" value="&lt;b&gt;상태&lt;/b&gt;　match_status_cd · result_cd" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="214.571" width="383" height="29.309" as="geometry" />
+        <mxCell id="date" value="&lt;b&gt;dim_date&lt;/b&gt;&lt;hr&gt;PK: date_key&lt;br&gt;calendar_dtm / year_num / month_num" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="1080" y="30" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-event" parent="1" value="fact_license_event" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#d3ebe5;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="910" y="222" width="375" height="244" as="geometry" />
+        <mxCell id="license" value="&lt;b&gt;dim_license&lt;/b&gt;&lt;hr&gt;PK: license_number_key&lt;br&gt;__unknown__ member included" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="1080" y="210" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-event-row-0" parent="fact-event" value="&lt;b&gt;Grain&lt;/b&gt;　인허가 이력 1건 · 1,212,132행" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="375" height="34.213" as="geometry" />
+        <mxCell id="establishment" value="&lt;b&gt;dim_establishment&lt;/b&gt;&lt;hr&gt;PK: establishment_key&lt;br&gt;account_key + site_key" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="1080" y="570" width="310" height="120" />
         </mxCell>
-        <mxCell id="fact-event-row-1" parent="fact-event" value="&lt;b&gt;PK&lt;/b&gt;　license_event_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="72.333" width="375" height="34.213" as="geometry" />
+        <mxCell id="area" value="&lt;b&gt;dim_community_area&lt;/b&gt;&lt;hr&gt;PK: community_area_key&lt;br&gt;boundary_version + community_area_num&lt;br&gt;__unknown__ for unassigned points" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="1080" y="760" width="310" height="130" />
         </mxCell>
-        <mxCell id="fact-event-row-2" parent="fact-event" value="&lt;b&gt;FK&lt;/b&gt;　license_number_key · establishment_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="106.667" width="375" height="34.213" as="geometry" />
+        <mxCell id="match" value="&lt;b&gt;04_fact_inspection_license_match&lt;/b&gt;&lt;hr&gt;Grain / PK: inspection_key&lt;br&gt;FK: matched_license_event_key (nullable)&lt;br&gt;FK: inspection_date_key / establishment_key&lt;br&gt;Measure: candidate_count_num" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="530" y="340" width="370" height="170" />
         </mxCell>
-        <mxCell id="fact-event-row-3" parent="fact-event" value="&lt;b&gt;FK&lt;/b&gt;　date_key (발급일)" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="141.000" width="375" height="34.213" as="geometry" />
+        <mxCell id="event" value="&lt;b&gt;04_fact_license_event&lt;/b&gt;&lt;hr&gt;Grain / PK: license_event_key&lt;br&gt;FK: issued_date_key / license_number_key&lt;br&gt;FK: establishment_key&lt;br&gt;Measure: license_event_count_num = 1" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="530" y="580" width="370" height="170" />
         </mxCell>
-        <mxCell id="fact-event-row-4" parent="fact-event" value="&lt;b&gt;기간&lt;/b&gt;　term_start_dtm · term_end_dtm" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="175.333" width="375" height="34.213" as="geometry" />
+        <mxCell id="spatial" value="&lt;b&gt;05_fact_inspection_area&lt;/b&gt;&lt;hr&gt;Grain / PK: inspection_key&lt;br&gt;FK: community_area_key&lt;br&gt;community_area_match_status_cd&lt;br&gt;Measure: inspection_count_num = 1" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="530" y="820" width="370" height="150" />
         </mxCell>
-        <mxCell id="fact-event-row-5" parent="fact-event" value="&lt;b&gt;상태&lt;/b&gt;　application_cd · recorded_status_cd" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="209.667" width="375" height="34.213" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-license" parent="1" value="dim_license" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="500" y="135" width="320" height="110" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-license-row-0" parent="dim-license" value="&lt;b&gt;Grain&lt;/b&gt;　면허번호 1개" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="320" height="35.880" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-license-row-1" parent="dim-license" value="&lt;b&gt;PK&lt;/b&gt;　license_number_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="74.000" width="320" height="35.880" as="geometry" />
-        </mxCell>
-        <mxCell id="match-dim-license" edge="1" parent="1" source="fact-match" target="dim-license" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=1;exitY=0.19;entryX=0;entryY=0.58;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="event-dim-license" edge="1" parent="1" source="fact-event" target="dim-license" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=0;exitY=0.19;entryX=1;entryY=0.58;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-establishment" parent="1" value="dim_establishment" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="500" y="281" width="320" height="110" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-establishment-row-0" parent="dim-establishment" value="&lt;b&gt;Grain&lt;/b&gt;　사업장 1곳" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="320" height="23.880" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-establishment-row-1" parent="dim-establishment" value="&lt;b&gt;PK&lt;/b&gt;　establishment_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="62.000" width="320" height="23.880" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-establishment-row-2" parent="dim-establishment" value="account_key · site_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="86.000" width="320" height="23.880" as="geometry" />
-        </mxCell>
-        <mxCell id="match-dim-establishment" edge="1" parent="1" source="fact-match" target="dim-establishment" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=1;exitY=0.5;entryX=0;entryY=0.58;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="event-dim-establishment" edge="1" parent="1" source="fact-event" target="dim-establishment" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=0;exitY=0.5;entryX=1;entryY=0.58;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-date" parent="1" value="dim_date" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="500" y="438" width="320" height="110" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-date-row-0" parent="dim-date" value="&lt;b&gt;Grain&lt;/b&gt;　달력 날짜 1일" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="320" height="23.880" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-date-row-1" parent="dim-date" value="&lt;b&gt;PK&lt;/b&gt;　date_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="62.000" width="320" height="23.880" as="geometry" />
-        </mxCell>
-        <mxCell id="dim-date-row-2" parent="dim-date" value="calendar_dtm" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="86.000" width="320" height="23.880" as="geometry" />
-        </mxCell>
-        <mxCell id="match-dim-date" edge="1" parent="1" source="fact-match" target="dim-date" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=1;exitY=0.81;entryX=0;entryY=0.58;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="event-dim-date" edge="1" parent="1" source="fact-event" target="dim-date" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=0;exitY=0.81;entryX=1;entryY=0.58;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="selected-event" edge="1" parent="1" source="fact-match" target="fact-event" style="html=1;rounded=1;strokeColor=#5f8279;strokeWidth=1.7;startArrow=ERmany;endArrow=ERzeroToOne;exitX=0.5;exitY=1;entryX=0.5;entryY=1;exitPerimeter=1;entryPerimeter=1;dashed=1;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="유효기간 후보가 한 건일 때만 연결">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="inspection-date-18" source="inspection" target="date" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="226" y="586" />
-              <mxPoint x="1097" y="586" />
+              <mxPoint x="980" y="145" />
+              <mxPoint x="980" y="90" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="star-legend" parent="1" value="실선  차원 참조    ·    점선  선택된 인허가 이력 (점검당 0~1건)" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Malgun Gothic;fontSize=16;fontStyle=0;fontColor=#496263;">
-          <mxGeometry x="38" y="616" width="1220" height="28" as="geometry" />
+        <mxCell id="inspection-license-19" source="inspection" target="license" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1010" y="190" />
+              <mxPoint x="1010" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="match-inspection-20" source="match" target="inspection" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERone;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.35;exitY=0;entryX=0.35;entryY=1;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="match-date-21" source="match" target="date" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1030" y="375" />
+              <mxPoint x="1030" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="match-license-22" source="match" target="license" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1000" y="410" />
+              <mxPoint x="1000" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="match-event-23" source="match" target="event" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;entryX=0.35;entryY=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="match-establishment-24" source="match" target="establishment" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;entryX=0;entryY=0.4;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="960" y="470" />
+              <mxPoint x="960" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="event-license-25" source="event" target="license" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.7;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1020" y="615" />
+              <mxPoint x="1020" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="event-date-26" source="event" target="date" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;entryX=0;entryY=0.7;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1060" y="650" />
+              <mxPoint x="1060" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="event-establishment-27" source="event" target="establishment" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.6;entryX=0;entryY=0.7;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="990" y="680" />
+              <mxPoint x="990" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spatial-inspection-28" source="spatial" target="inspection" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERone;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.85;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="460" y="895" />
+              <mxPoint x="460" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spatial-area-29" source="spatial" target="area" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1000" y="895" />
+              <mxPoint x="1000" y="820" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="team-model" name="01~05 · 통합 검토안">
-    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1320" pageHeight="680" math="0" shadow="0" background="#ffffff">
+  <diagram name="Violation-Reinspection" id="Violation-Reinspection">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" page="1" pageWidth="1500" pageHeight="1050">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="integration-title" parent="1" value="01~05 공용 점검 모델 · 통합 검토안" vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Malgun Gothic;fontSize=35;fontStyle=1;fontColor=#183838;">
-          <mxGeometry x="36" y="22" width="1220" height="54" as="geometry" />
+        <mxCell id="inspection" value="&lt;b&gt;01_fact_inspection&lt;/b&gt;&lt;hr&gt;PK: inspection_key&lt;br&gt;One row per inspection" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="60" y="80" width="350" height="120" />
         </mxCell>
-        <mxCell id="integration-caption" parent="1" value="점검 키로 관점별 결과를 연결하고, 여러 행이 붙는 결과는 점검 단위로 집계한 뒤 결합합니다." vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Malgun Gothic;fontSize=18;fontStyle=0;fontColor=#496263;">
-          <mxGeometry x="38" y="77" width="1220" height="36" as="geometry" />
+        <mxCell id="violation" value="&lt;b&gt;02_fact_inspection_violation&lt;/b&gt;&lt;hr&gt;Grain / PK: source_row_num + item_sequence_num&lt;br&gt;FK: inspection_key, violation_key&lt;br&gt;Observed description / comments / source text&lt;br&gt;Measure: violation_count_num = 1" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="590" y="80" width="400" height="175" />
         </mxCell>
-        <mxCell id="inspection" parent="1" value="01 · fact_inspection" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#d3ebe5;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="443" y="252" width="371" height="153" as="geometry" />
+        <mxCell id="vdim" value="&lt;b&gt;dim_violation&lt;/b&gt;&lt;hr&gt;PK: violation_key&lt;br&gt;Unique: code_system_version + violation_cd&lt;br&gt;Representative description / variant count" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="1130" y="80" width="330" height="150" />
         </mxCell>
-        <mxCell id="inspection-row-0" parent="inspection" value="&lt;b&gt;Grain&lt;/b&gt;　점검 1건" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="371" height="28.630" as="geometry" />
+        <mxCell id="repeat" value="&lt;b&gt;03_fact_repeat_violation&lt;/b&gt;&lt;hr&gt;Grain: base_inspection_key + version + code&lt;br&gt;FK: base / followup inspection keys&lt;br&gt;FK: base_date_key / followup_date_key&lt;br&gt;FK: violation_key / license_number_key&lt;br&gt;Measures: comparison / repeat counts" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="590" y="500" width="400" height="200" />
         </mxCell>
-        <mxCell id="inspection-row-1" parent="inspection" value="&lt;b&gt;PK&lt;/b&gt;　inspection_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="66.750" width="371" height="28.630" as="geometry" />
+        <mxCell id="reinspection" value="&lt;b&gt;03_fact_reinspection&lt;/b&gt;&lt;hr&gt;Grain / PK: base_inspection_key&lt;br&gt;FK: base / followup inspection keys&lt;br&gt;FK: base_date_key / followup_date_key&lt;br&gt;Measures: base fail / reinspection counts&lt;br&gt;days_to_followup_num" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#d8eee9;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="60" y="500" width="350" height="200" />
         </mxCell>
-        <mxCell id="inspection-row-2" parent="inspection" value="&lt;b&gt;측정값&lt;/b&gt;　평가·불합격 건수의 집계 기준" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="95.500" width="371" height="28.630" as="geometry" />
+        <mxCell id="date" value="&lt;b&gt;dim_date&lt;/b&gt;&lt;hr&gt;PK: date_key&lt;br&gt;Role-specific date keys" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="60" y="290" width="350" height="120" />
         </mxCell>
-        <mxCell id="inspection-row-3" parent="inspection" value="&lt;b&gt;분석 축&lt;/b&gt;　날짜 · 결과 · 시설 · 유형 · 위험등급" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="124.250" width="371" height="28.630" as="geometry" />
+        <mxCell id="license" value="&lt;b&gt;dim_license&lt;/b&gt;&lt;hr&gt;PK: license_number_key&lt;br&gt;Source candidate is retained separately" parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="1130" y="500" width="330" height="130" />
         </mxCell>
-        <mxCell id="date" parent="1" value="dim_date" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="36" y="158" width="315" height="96" as="geometry" />
+        <mxCell id="violation-inspection-9" source="violation" target="inspection" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.4;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="date-row-0" parent="date" value="&lt;b&gt;Grain&lt;/b&gt;　날짜 1일" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="315" height="28.880" as="geometry" />
+        <mxCell id="violation-vdim-10" source="violation" target="vdim" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="date-row-1" parent="date" value="&lt;b&gt;PK 후보&lt;/b&gt;　date_key" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="67.000" width="315" height="28.880" as="geometry" />
+        <mxCell id="repeat-vdim-11" source="repeat" target="vdim" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;entryX=0;entryY=0.7;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1060" y="550" />
+              <mxPoint x="1060" y="180" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="categories" parent="1" value="점검 분류 차원" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="36" y="405" width="315" height="96" as="geometry" />
+        <mxCell id="repeat-inspection-12" source="repeat" target="inspection" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=1;entryY=0.8;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="360" />
+              <mxPoint x="470" y="360" />
+              <mxPoint x="470" y="175" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="categories-row-0" parent="categories" value="&lt;b&gt;Grain&lt;/b&gt;　표준 코드 1개" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="315" height="28.880" as="geometry" />
+        <mxCell id="reinspection-inspection-13" source="reinspection" target="inspection" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.35;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="20" y="570" />
+              <mxPoint x="20" y="140" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="categories-row-1" parent="categories" value="결과 · 시설 · 점검 유형 · 위험등급" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="67.000" width="315" height="28.880" as="geometry" />
+        <mxCell id="repeat-date-14" source="repeat" target="date" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.55;entryX=1;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="500" y="610" />
+              <mxPoint x="500" y="350" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="violation" parent="1" value="02 · 위반 관측" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="922" y="130" width="360" height="100" as="geometry" />
+        <mxCell id="reinspection-date-15" source="reinspection" target="date" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="violation-row-0" parent="violation" value="&lt;b&gt;Grain&lt;/b&gt;　점검 × 코드 버전 × 위반 코드" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="360" height="30.880" as="geometry" />
+        <mxCell id="repeat-license-16" source="repeat" target="license" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1050" y="660" />
+              <mxPoint x="1050" y="565" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="violation-row-1" parent="violation" value="&lt;b&gt;측정값&lt;/b&gt;　위반 코드별 관측 건수" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="69.000" width="360" height="30.880" as="geometry" />
+        <mxCell id="reinspection-license-17" source="reinspection" target="license" parent="1" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=ERone;startArrow=ERmany;strokeColor=#78918c;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.8;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="230" y="750" />
+              <mxPoint x="1090" y="750" />
+              <mxPoint x="1090" y="600" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="repeat" parent="1" value="03 · 후속·반복 마트" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="922" y="256" width="360" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="repeat-row-0" parent="repeat" value="&lt;b&gt;Grain&lt;/b&gt;　기준 점검 또는 기준 점검 × 코드" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="360" height="30.880" as="geometry" />
-        </mxCell>
-        <mxCell id="repeat-row-1" parent="repeat" value="&lt;b&gt;측정값&lt;/b&gt;　후속 연결 수 · 재관측 수" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="69.000" width="360" height="30.880" as="geometry" />
-        </mxCell>
-        <mxCell id="license" parent="1" value="04 · 인허가 매칭" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="922" y="382" width="360" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="license-row-0" parent="license" value="&lt;b&gt;Grain&lt;/b&gt;　점검 1건" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="360" height="30.880" as="geometry" />
-        </mxCell>
-        <mxCell id="license-row-1" parent="license" value="&lt;b&gt;측정값&lt;/b&gt;　기간 후보 수" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="69.000" width="360" height="30.880" as="geometry" />
-        </mxCell>
-        <mxCell id="area" parent="1" value="05 · 지역 배정과 집계" vertex="1" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;fontColor=#183838;fontFamily=Consolas;fontSize=18;html=1;fillColor=#eef4ea;strokeColor=#aac2be;align=left;spacingLeft=12;">
-          <mxGeometry x="922" y="508" width="360" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="area-row-0" parent="area" value="&lt;b&gt;Grain&lt;/b&gt;　점검 1건 → 지역 × 기간 집계" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="38.000" width="360" height="30.880" as="geometry" />
-        </mxCell>
-        <mxCell id="area-row-1" parent="area" value="&lt;b&gt;측정값&lt;/b&gt;　평가 건수 · 불합격 건수" vertex="1" style="shape=tableRow;horizontal=1;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;strokeColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=12;collapsible=0;dropTarget=0;fontColor=#183838;fontFamily=Malgun Gothic;fontSize=15;">
-          <mxGeometry x="0" y="69.000" width="360" height="30.880" as="geometry" />
-        </mxCell>
-        <mxCell id="inspection-date" edge="1" parent="1" source="inspection" target="date" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=0;exitY=0.25;entryX=1;entryY=0.55;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="inspection-category" edge="1" parent="1" source="inspection" target="categories" style="html=1;rounded=1;strokeColor=#75928e;strokeWidth=1.7;startArrow=ERmany;endArrow=ERmandOne;exitX=0;exitY=0.75;entryX=1;entryY=0.55;exitPerimeter=1;entryPerimeter=1;dashed=0;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="violation-inspection" edge="1" parent="1" source="violation" target="inspection" style="html=1;rounded=1;strokeColor=#5f8279;strokeWidth=1.7;startArrow=none;endArrow=none;exitX=0;exitY=0.55;entryX=1;entryY=0.2;exitPerimeter=1;entryPerimeter=1;dashed=1;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="repeat-inspection" edge="1" parent="1" source="repeat" target="inspection" style="html=1;rounded=1;strokeColor=#5f8279;strokeWidth=1.7;startArrow=none;endArrow=none;exitX=0;exitY=0.55;entryX=1;entryY=0.39;exitPerimeter=1;entryPerimeter=1;dashed=1;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="license-inspection" edge="1" parent="1" source="license" target="inspection" style="html=1;rounded=1;strokeColor=#5f8279;strokeWidth=1.7;startArrow=none;endArrow=none;exitX=0;exitY=0.55;entryX=1;entryY=0.61;exitPerimeter=1;entryPerimeter=1;dashed=1;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="area-inspection" edge="1" parent="1" source="area" target="inspection" style="html=1;rounded=1;strokeColor=#5f8279;strokeWidth=1.7;startArrow=none;endArrow=none;exitX=0;exitY=0.55;entryX=1;entryY=0.8;exitPerimeter=1;entryPerimeter=1;dashed=1;labelBackgroundColor=#ffffff;fontColor=#496263;fontFamily=Malgun Gothic;fontSize=14;" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="integration-legend" parent="1" value="점선은 공용 점검 키로 연결하는 통합 후보를 뜻합니다. 상세한 키와 지표는 요구사항 문서에 있습니다." vertex="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontFamily=Malgun Gothic;fontSize=16;fontStyle=0;fontColor=#496263;">
-          <mxGeometry x="38" y="630" width="1220" height="28" as="geometry" />
+        <mxCell id="note" value="&lt;b&gt;Regional marts are separate&lt;/b&gt;&lt;hr&gt;Monthly and yearly files have independent grains.&lt;br&gt;Never sum MONTH and YEAR together.&lt;br&gt;Rates are recomputed from count numerators and denominators." parent="1" vertex="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=14;fontFamily=Arial;fillColor=#eef1f5;strokeColor=#486b65;">
+          <mxGeometry as="geometry" x="590" y="810" width="760" height="120" />
         </mxCell>
       </root>
     </mxGraphModel>

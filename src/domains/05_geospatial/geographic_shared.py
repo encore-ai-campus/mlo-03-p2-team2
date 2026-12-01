@@ -13,18 +13,18 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import shapely
 
-import geographic_ai_ready
-import geographic_gold
-from geographic_boundary import geojson_wkt
-from geographic_integration import (
+from . import geographic_ai_ready
+from . import geographic_gold
+from .geographic_boundary import geojson_wkt
+from .geographic_integration import (
     AREA_FIELDS, INSPECTION_FIELDS, OBSERVATION_FIELDS, SHARED_SILVER_ARTIFACTS, align_rows, attach_shared_violations,
     read_shared_violation_codes, read_typed, shared_files, shared_fingerprints,
 )
-from geographic_medallion import (
+from .geographic_medallion import (
     SCRIPTS, SILVER_DIR, append_evaluation, check, digest_json, inspection_summary, publish, read_json,
     sha256_file, spatial_assignment, trimmed, utc_now, write_json, write_table,
 )
-from silver_violations import procedure_version
+from .silver_violations import procedure_version
 
 
 POINT_FIELDS = ("inspection_key", "latitude", "longitude")

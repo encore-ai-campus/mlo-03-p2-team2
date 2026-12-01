@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from common import REPORTS, RULE_FLAGS, SILVER, TABLE, VALIDATED, write_table
+from .common import REPORTS, RULE_FLAGS, SILVER, TABLE, VALIDATED, write_table
 
 
 REJECT_RULES = ["exact_duplicate", "conflicting_inspection_key", "invalid_inspection_key", "invalid_inspection_date"]
@@ -27,7 +27,3 @@ def transform(data, output, _metadata, *, inspections=None, rule_flags=None):
             "quality_rule_counts": {rule: int(flags[rule].sum()) for rule in flags}}
 
 
-if __name__ == "__main__":
-    from runner import ROOT, run_stage
-
-    run_stage(ROOT, 2)

@@ -1,0 +1,239 @@
+table,column,type,nullable,grain_role,description,decision_id
+dim_community_area,boundary_version,string,True,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+dim_community_area,community_area_num,int64,True,measure,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+dim_community_area,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+dim_community_area,community_area_key,string,False,key,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+dim_date,date_key,string,False,key,ISO 달력일 또는 __unknown__인 공용 날짜 식별자,GOLD-01
+dim_date,calendar_dtm,date32[day],True,attribute,실제 달력일 date32. 미상 날짜 행은 null,GOLD-01
+dim_date,year_num,int32,True,measure,날짜의 연도. 점검·발급 등 날짜 역할과 독립적인 달력 속성,GOLD-01
+dim_date,month_num,int32,True,measure,날짜의 월 1~12,GOLD-01
+dim_establishment,establishment_key,string,False,key,establishment_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_establishment,account_key,string,True,attribute,account_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_establishment,site_key,string,True,attribute,site_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_facility_type,facility_type_key,large_string,False,key,facility_type_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_facility_type,facility_type,large_string,True,attribute,facility_type 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+dim_inspection_type,inspection_type_key,large_string,False,key,inspection_type_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_inspection_type,inspection_type,large_string,True,attribute,inspection_type 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+dim_license,license_number_key,string,False,key,공용 면허 차원 FK. 원천 번호가 차원에 없으면 __unknown__,GOLD-01
+dim_result,result_cd_key,large_string,False,key,result_cd_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_result,result_cd,large_string,False,attribute,result_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+dim_risk_level,risk_level_cd_key,large_string,False,key,risk_level_cd_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+dim_risk_level,risk_level_cd,large_string,True,attribute,risk_level_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+dim_violation,violation_key,string,False,key,코드 체계 버전과 위반 코드의 조합을 나타내는 공용 위반 차원 키,GOLD-01
+dim_violation,code_system_version,string,False,attribute,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+dim_violation,violation_cd,string,False,attribute,분류 체계 안에서의 위반 코드. 단독으로 차원에 연결하지 않음,GOLD-01
+dim_violation,violation_description_text,string,False,attribute,해당 코드·버전의 대표 설명 또는 팩트에서 실제 관측한 설명,GOLD-01
+dim_violation,description_variant_count_num,int64,False,measure,코드·버전에서 관측한 서로 다른 설명 수. 합산하지 않음,GOLD-01
+01_fact_inspection,inspection_key,large_string,False,key,점검 1건의 표준 식별자. 공용 점검 팩트 참조,GOLD-01
+01_fact_inspection,source_row_num,int64,False,measure,원천의 1부터 시작하는 논리 레코드 순번,GOLD-01
+01_fact_inspection,inspection_dtm,date32[day],False,attribute,"inspection_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+01_fact_inspection,license_number_key,large_string,False,attribute,공용 면허 차원 FK. 원천 번호가 차원에 없으면 __unknown__,GOLD-01
+01_fact_inspection,facility_type_key,large_string,False,attribute,facility_type_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+01_fact_inspection,inspection_type_key,large_string,False,attribute,inspection_type_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+01_fact_inspection,risk_level_cd_key,large_string,False,attribute,risk_level_cd_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+01_fact_inspection,result_cd_key,large_string,False,attribute,result_cd_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+01_fact_inspection,inspection_count_num,int64,False,measure,해당 행이 나타내는 점검 수. 상세 팩트는 1,GOLD-01
+01_fact_inspection,pass_count_num,int64,False,measure,PASS로 판정된 점검 수,GOLD-01
+01_fact_inspection,conditional_pass_count_num,int64,False,measure,PASS W/ CONDITIONS로 판정된 점검 수,GOLD-01
+01_fact_inspection,fail_count_num,int64,False,measure,FAIL로 판정된 점검 수,GOLD-01
+01_fact_inspection,decision_count_num,int64,False,measure,"PASS, PASS W/ CONDITIONS, FAIL 중 하나로 판정된 점검 수",GOLD-01
+01_fact_inspection,source_license_number_text,large_string,True,attribute,원천에서 표준화한 연결 후보 면허번호. 차원 미존재여도 원래 후보 값을 보존,GOLD-01
+01_fact_inspection,inspection_date_key,string,False,attribute,점검일 역할의 dim_date FK,GOLD-01
+02_fact_inspection_violation,source_row_num,int64,False,key,원천의 1부터 시작하는 논리 레코드 순번,GOLD-01
+02_fact_inspection_violation,item_sequence_num,int32,False,key,원천 한 행 안에서 분리한 위반 조각 순번,GOLD-01
+02_fact_inspection_violation,inspection_key,string,False,attribute,점검 1건의 표준 식별자. 공용 점검 팩트 참조,GOLD-01
+02_fact_inspection_violation,violation_key,string,False,attribute,코드 체계 버전과 위반 코드의 조합을 나타내는 공용 위반 차원 키,GOLD-01
+02_fact_inspection_violation,violation_comments_text,string,False,attribute,위반 원문에서 Comments 표시 뒤 분리한 점검 의견,GOLD-01
+02_fact_inspection_violation,source_violations_fragment_text,string,False,attribute,개별 위반 후보의 원문 조각,GOLD-01
+02_fact_inspection_violation,code_system_version,string,False,attribute,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+02_fact_inspection_violation,violation_cd,string,False,attribute,분류 체계 안에서의 위반 코드. 단독으로 차원에 연결하지 않음,GOLD-01
+02_fact_inspection_violation,violation_description_text,string,False,attribute,해당 코드·버전의 대표 설명 또는 팩트에서 실제 관측한 설명,GOLD-01
+02_fact_inspection_violation,violation_count_num,int64,False,measure,정상 분류된 위반 조각의 수. 조각 단위 팩트는 1,GOLD-01
+03_fact_reinspection,base_inspection_key,string,False,key,재점검·위반 비교의 기준 점검 식별자,GOLD-01
+03_fact_reinspection,followup_inspection_key,string,True,attribute,기준일 이후 비교 대상으로 관측된 점검 식별자. 관측되지 않으면 null,GOLD-01
+03_fact_reinspection,license_number_key,string,False,attribute,공용 면허 차원 FK. 원천 번호가 차원에 없으면 __unknown__,GOLD-01
+03_fact_reinspection,base_inspection_dtm,date32[day],False,attribute,"base_inspection_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+03_fact_reinspection,followup_inspection_dtm,date32[day],True,attribute,"followup_inspection_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+03_fact_reinspection,days_to_followup_num,int64,True,measure,후속 점검일 - 기준 점검일의 달력 일수. 점검별 평균 시 grain을 먼저 확인,GOLD-01
+03_fact_reinspection,base_result_cd,string,False,attribute,base_result_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_reinspection,followup_result_cd,string,True,attribute,followup_result_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_reinspection,followup_inspection_type,string,True,attribute,followup_inspection_type 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+03_fact_reinspection,reinspection_match_status_cd,string,False,attribute,reinspection_match_status_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_reinspection,reinspection_window_cd,string,True,attribute,기준일 이후 재점검 관측 구간. 아래 코드표에서 정확한 범위 확인,GOLD-01
+03_fact_reinspection,source_license_number_text,string,True,attribute,원천에서 표준화한 연결 후보 면허번호. 차원 미존재여도 원래 후보 값을 보존,GOLD-01
+03_fact_reinspection,base_date_key,string,False,attribute,기준 점검일 역할의 dim_date FK,GOLD-01
+03_fact_reinspection,followup_date_key,string,False,attribute,후속 점검일 역할의 dim_date FK. 관측되지 않으면 미상 날짜 키,GOLD-01
+03_fact_reinspection,base_fail_count_num,int64,False,measure,기준 불합격 점검 1건을 나타내는 값 1,GOLD-01
+03_fact_reinspection,reinspection_count_num,int64,False,measure,"후속 점검이 연결되면 1, 연결되지 않으면 0",GOLD-01
+03_fact_repeat_violation,base_inspection_key,string,False,key,재점검·위반 비교의 기준 점검 식별자,GOLD-01
+03_fact_repeat_violation,followup_inspection_key,string,True,attribute,기준일 이후 비교 대상으로 관측된 점검 식별자. 관측되지 않으면 null,GOLD-01
+03_fact_repeat_violation,license_number_key,string,False,attribute,공용 면허 차원 FK. 원천 번호가 차원에 없으면 __unknown__,GOLD-01
+03_fact_repeat_violation,base_inspection_dtm,date32[day],False,attribute,"base_inspection_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+03_fact_repeat_violation,followup_inspection_dtm,date32[day],True,attribute,"followup_inspection_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+03_fact_repeat_violation,days_to_followup_num,int64,True,measure,후속 점검일 - 기준 점검일의 달력 일수. 점검별 평균 시 grain을 먼저 확인,GOLD-01
+03_fact_repeat_violation,base_result_cd,string,False,attribute,base_result_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_repeat_violation,followup_result_cd,string,True,attribute,followup_result_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_repeat_violation,code_system_version,string,False,key,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+03_fact_repeat_violation,violation_cd,string,False,key,분류 체계 안에서의 위반 코드. 단독으로 차원에 연결하지 않음,GOLD-01
+03_fact_repeat_violation,repeat_flag,bool,True,measure,repeat_flag 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+03_fact_repeat_violation,base_violation_parse_status_cd,string,False,attribute,base_violation_parse_status_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_repeat_violation,followup_violation_parse_status_cd,string,True,attribute,followup_violation_parse_status_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+03_fact_repeat_violation,comparison_status_cd,string,False,attribute,후속 점검의 결과와 위반 파싱 상태를 포함한 비교 가능 여부,GOLD-01
+03_fact_repeat_violation,source_license_number_text,string,False,attribute,원천에서 표준화한 연결 후보 면허번호. 차원 미존재여도 원래 후보 값을 보존,GOLD-01
+03_fact_repeat_violation,base_date_key,string,False,attribute,기준 점검일 역할의 dim_date FK,GOLD-01
+03_fact_repeat_violation,followup_date_key,string,False,attribute,후속 점검일 역할의 dim_date FK. 관측되지 않으면 미상 날짜 키,GOLD-01
+03_fact_repeat_violation,violation_key,string,False,attribute,코드 체계 버전과 위반 코드의 조합을 나타내는 공용 위반 차원 키,GOLD-01
+03_fact_repeat_violation,comparison_count_num,int64,False,measure,"비교 상태가 comparable이면 1, 아니면 0",GOLD-01
+03_fact_repeat_violation,repeat_count_num,int64,False,measure,"동일 버전·코드가 다음 비교 가능 점검에서 재관측되면 1, 나머지는 0. 분모는 comparison_count_num",GOLD-01
+04_fact_inspection_license_match,inspection_key,string,False,key,점검 1건의 표준 식별자. 공용 점검 팩트 참조,GOLD-01
+04_fact_inspection_license_match,license_number_key,string,False,attribute,공용 면허 차원 FK. 원천 번호가 차원에 없으면 __unknown__,GOLD-01
+04_fact_inspection_license_match,establishment_key,string,False,attribute,establishment_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+04_fact_inspection_license_match,inspection_date_key,string,False,attribute,점검일 역할의 dim_date FK,GOLD-01
+04_fact_inspection_license_match,source_license_number_text,string,True,attribute,원천에서 표준화한 연결 후보 면허번호. 차원 미존재여도 원래 후보 값을 보존,GOLD-01
+04_fact_inspection_license_match,matched_license_event_key,string,True,attribute,점검일의 후보가 유일할 때 연결한 인허가 기록 키. 미확정이면 null,GOLD-01
+04_fact_inspection_license_match,match_status_cd,string,False,attribute,match_status_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+04_fact_inspection_license_match,result_cd,string,False,attribute,result_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+04_fact_inspection_license_match,candidate_count_num,int64,False,measure,시작일 ≤ 점검일 ≤ 만료일을 만족하는 기간 후보 수. 날짜 범위 오류 제외,GOLD-01
+04_fact_inspection_license_match,source_row_num,int64,False,measure,원천의 1부터 시작하는 논리 레코드 순번,GOLD-01
+04_fact_inspection_license_match,inspection_count_num,int64,False,measure,해당 행이 나타내는 점검 수. 상세 팩트는 1,GOLD-01
+04_fact_license_event,license_event_key,string,False,key,발급·갱신 등 인허가 기록 1건의 식별자,GOLD-01
+04_fact_license_event,license_number_key,string,False,attribute,공용 면허 차원 FK. 원천 번호가 차원에 없으면 __unknown__,GOLD-01
+04_fact_license_event,establishment_key,string,False,attribute,establishment_key 차원 식별자. 모델 참조 규칙으로 유효성 확인,GOLD-01
+04_fact_license_event,issued_date_key,string,False,attribute,인허가 발급일 역할의 dim_date FK,GOLD-01
+04_fact_license_event,application_cd,string,False,attribute,application_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+04_fact_license_event,recorded_status_cd,string,False,attribute,recorded_status_cd 범주 코드. 허용값과 의미는 Gold 코드 사전 참조,GOLD-01
+04_fact_license_event,term_start_dtm,date32[day],True,attribute,"term_start_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+04_fact_license_event,term_end_dtm,date32[day],True,attribute,"term_end_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+04_fact_license_event,status_change_dtm,date32[day],True,attribute,"status_change_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+04_fact_license_event,source_row_num,int64,False,measure,원천의 1부터 시작하는 논리 레코드 순번,GOLD-01
+04_fact_license_event,license_event_count_num,int64,False,measure,인허가 기록 1건을 나타내는 값 1,GOLD-01
+05_fact_inspection_area,inspection_key,string,False,key,점검 1건의 표준 식별자. 공용 점검 팩트 참조,GOLD-01
+05_fact_inspection_area,community_area_num,int64,True,measure,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_inspection_area,community_area_match_status_cd,string,False,attribute,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_inspection_area,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_inspection_area,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+05_fact_inspection_area,inspection_count_num,int64,False,measure,해당 행이 나타내는 점검 수. 상세 팩트는 1,GOLD-01
+05_fact_inspection_area_period_month,period_grain_cd,string,False,attribute,MONTH 또는 YEAR. 서로 다른 테이블로 분리하며 함께 합산하지 않음,GOLD-01
+05_fact_inspection_area_period_month,period_start_dtm,date32[day],False,key,집계 월 또는 연도의 시작일,GOLD-01
+05_fact_inspection_area_period_month,period_end_dtm,date32[day],False,attribute,집계 월 또는 연도의 종료일,GOLD-01
+05_fact_inspection_area_period_month,covered_start_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 시작일,GOLD-01
+05_fact_inspection_area_period_month,covered_end_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 종료일,GOLD-01
+05_fact_inspection_area_period_month,partial_period_flag,bool,False,measure,원천 관측 범위가 집계 월·연 전체를 덮지 않으면 true,GOLD-01
+05_fact_inspection_area_period_month,community_area_match_status_cd,string,False,key,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_inspection_area_period_month,community_area_num,int64,True,key,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_inspection_area_period_month,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_inspection_area_period_month,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_inspection_area_period_month,inspection_count_num,int64,False,measure,해당 행이 나타내는 점검 수. 상세 팩트는 1,GOLD-01
+05_fact_inspection_area_period_month,evaluated_count_num,int64,False,measure,evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_inspection_area_period_month,fail_count_num,int64,False,measure,FAIL로 판정된 점검 수,GOLD-01
+05_fact_inspection_area_period_month,not_evaluated_count_num,int64,False,measure,not_evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_inspection_area_period_month,unknown_result_count_num,int64,False,measure,unknown_result 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_inspection_area_period_month,fail_rate,double,True,measure,fail_count_num / 판정 점검 수. 분모 0이면 null,GOLD-01
+05_fact_inspection_area_period_month,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+05_fact_inspection_area_period_year,period_grain_cd,string,False,attribute,MONTH 또는 YEAR. 서로 다른 테이블로 분리하며 함께 합산하지 않음,GOLD-01
+05_fact_inspection_area_period_year,period_start_dtm,date32[day],False,key,집계 월 또는 연도의 시작일,GOLD-01
+05_fact_inspection_area_period_year,period_end_dtm,date32[day],False,attribute,집계 월 또는 연도의 종료일,GOLD-01
+05_fact_inspection_area_period_year,covered_start_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 시작일,GOLD-01
+05_fact_inspection_area_period_year,covered_end_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 종료일,GOLD-01
+05_fact_inspection_area_period_year,partial_period_flag,bool,False,measure,원천 관측 범위가 집계 월·연 전체를 덮지 않으면 true,GOLD-01
+05_fact_inspection_area_period_year,community_area_match_status_cd,string,False,key,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_inspection_area_period_year,community_area_num,int64,True,key,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_inspection_area_period_year,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_inspection_area_period_year,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_inspection_area_period_year,inspection_count_num,int64,False,measure,해당 행이 나타내는 점검 수. 상세 팩트는 1,GOLD-01
+05_fact_inspection_area_period_year,evaluated_count_num,int64,False,measure,evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_inspection_area_period_year,fail_count_num,int64,False,measure,FAIL로 판정된 점검 수,GOLD-01
+05_fact_inspection_area_period_year,not_evaluated_count_num,int64,False,measure,not_evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_inspection_area_period_year,unknown_result_count_num,int64,False,measure,unknown_result 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_inspection_area_period_year,fail_rate,double,True,measure,fail_count_num / 판정 점검 수. 분모 0이면 null,GOLD-01
+05_fact_inspection_area_period_year,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+05_fact_violation_area_period_month,period_grain_cd,string,False,attribute,MONTH 또는 YEAR. 서로 다른 테이블로 분리하며 함께 합산하지 않음,GOLD-01
+05_fact_violation_area_period_month,period_start_dtm,date32[day],False,key,집계 월 또는 연도의 시작일,GOLD-01
+05_fact_violation_area_period_month,period_end_dtm,date32[day],False,attribute,집계 월 또는 연도의 종료일,GOLD-01
+05_fact_violation_area_period_month,covered_start_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 시작일,GOLD-01
+05_fact_violation_area_period_month,covered_end_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 종료일,GOLD-01
+05_fact_violation_area_period_month,partial_period_flag,bool,False,measure,원천 관측 범위가 집계 월·연 전체를 덮지 않으면 true,GOLD-01
+05_fact_violation_area_period_month,community_area_match_status_cd,string,False,key,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_violation_area_period_month,community_area_num,int64,True,key,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_area_period_month,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_area_period_month,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_violation_area_period_month,code_system_version,string,False,key,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+05_fact_violation_area_period_month,era_covered_start_dtm,date32[day],False,attribute,"era_covered_start_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_area_period_month,era_covered_end_dtm,date32[day],False,attribute,"era_covered_end_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_area_period_month,violation_cd,string,False,key,분류 체계 안에서의 위반 코드. 단독으로 차원에 연결하지 않음,GOLD-01
+05_fact_violation_area_period_month,violation_description_text,string,False,attribute,해당 코드·버전의 대표 설명 또는 팩트에서 실제 관측한 설명,GOLD-01
+05_fact_violation_area_period_month,description_variant_count_num,int64,False,measure,코드·버전에서 관측한 서로 다른 설명 수. 합산하지 않음,GOLD-01
+05_fact_violation_area_period_month,code_inspection_count_num,int64,False,measure,code_inspection 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_area_period_month,evaluated_count_num,int64,False,measure,evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_area_period_month,violation_code_ready_count_num,int64,False,measure,violation_code_ready 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_area_period_month,code_recorded_rate,double,False,measure,code_recorded_rate 비율. 행별 비율을 합산하지 않고 관련 분자·분모의 합으로 다시 계산,GOLD-01
+05_fact_violation_area_period_month,code_recorded_among_ready_rate,double,False,measure,code_recorded_among_ready_rate 비율. 행별 비율을 합산하지 않고 관련 분자·분모의 합으로 다시 계산,GOLD-01
+05_fact_violation_area_period_month,violation_key,string,False,attribute,코드 체계 버전과 위반 코드의 조합을 나타내는 공용 위반 차원 키,GOLD-01
+05_fact_violation_area_period_month,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+05_fact_violation_area_period_year,period_grain_cd,string,False,attribute,MONTH 또는 YEAR. 서로 다른 테이블로 분리하며 함께 합산하지 않음,GOLD-01
+05_fact_violation_area_period_year,period_start_dtm,date32[day],False,key,집계 월 또는 연도의 시작일,GOLD-01
+05_fact_violation_area_period_year,period_end_dtm,date32[day],False,attribute,집계 월 또는 연도의 종료일,GOLD-01
+05_fact_violation_area_period_year,covered_start_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 시작일,GOLD-01
+05_fact_violation_area_period_year,covered_end_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 종료일,GOLD-01
+05_fact_violation_area_period_year,partial_period_flag,bool,False,measure,원천 관측 범위가 집계 월·연 전체를 덮지 않으면 true,GOLD-01
+05_fact_violation_area_period_year,community_area_match_status_cd,string,False,key,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_violation_area_period_year,community_area_num,int64,True,key,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_area_period_year,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_area_period_year,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_violation_area_period_year,code_system_version,string,False,key,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+05_fact_violation_area_period_year,era_covered_start_dtm,date32[day],False,attribute,"era_covered_start_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_area_period_year,era_covered_end_dtm,date32[day],False,attribute,"era_covered_end_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_area_period_year,violation_cd,string,False,key,분류 체계 안에서의 위반 코드. 단독으로 차원에 연결하지 않음,GOLD-01
+05_fact_violation_area_period_year,violation_description_text,string,False,attribute,해당 코드·버전의 대표 설명 또는 팩트에서 실제 관측한 설명,GOLD-01
+05_fact_violation_area_period_year,description_variant_count_num,int64,False,measure,코드·버전에서 관측한 서로 다른 설명 수. 합산하지 않음,GOLD-01
+05_fact_violation_area_period_year,code_inspection_count_num,int64,False,measure,code_inspection 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_area_period_year,evaluated_count_num,int64,False,measure,evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_area_period_year,violation_code_ready_count_num,int64,False,measure,violation_code_ready 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_area_period_year,code_recorded_rate,double,False,measure,code_recorded_rate 비율. 행별 비율을 합산하지 않고 관련 분자·분모의 합으로 다시 계산,GOLD-01
+05_fact_violation_area_period_year,code_recorded_among_ready_rate,double,False,measure,code_recorded_among_ready_rate 비율. 행별 비율을 합산하지 않고 관련 분자·분모의 합으로 다시 계산,GOLD-01
+05_fact_violation_area_period_year,violation_key,string,False,attribute,코드 체계 버전과 위반 코드의 조합을 나타내는 공용 위반 차원 키,GOLD-01
+05_fact_violation_area_period_year,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+05_fact_violation_coverage_area_period_month,period_grain_cd,string,False,attribute,MONTH 또는 YEAR. 서로 다른 테이블로 분리하며 함께 합산하지 않음,GOLD-01
+05_fact_violation_coverage_area_period_month,period_start_dtm,date32[day],False,key,집계 월 또는 연도의 시작일,GOLD-01
+05_fact_violation_coverage_area_period_month,period_end_dtm,date32[day],False,attribute,집계 월 또는 연도의 종료일,GOLD-01
+05_fact_violation_coverage_area_period_month,covered_start_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 시작일,GOLD-01
+05_fact_violation_coverage_area_period_month,covered_end_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 종료일,GOLD-01
+05_fact_violation_coverage_area_period_month,partial_period_flag,bool,False,measure,원천 관측 범위가 집계 월·연 전체를 덮지 않으면 true,GOLD-01
+05_fact_violation_coverage_area_period_month,community_area_match_status_cd,string,False,key,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_violation_coverage_area_period_month,community_area_num,int64,True,key,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_coverage_area_period_month,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_coverage_area_period_month,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_violation_coverage_area_period_month,code_system_version,string,False,key,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+05_fact_violation_coverage_area_period_month,era_covered_start_dtm,date32[day],False,attribute,"era_covered_start_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_coverage_area_period_month,era_covered_end_dtm,date32[day],False,attribute,"era_covered_end_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_coverage_area_period_month,evaluated_count_num,int64,False,measure,evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_recorded_count_num,int64,False,measure,violation_recorded 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_missing_count_num,int64,False,measure,violation_missing 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_code_ready_count_num,int64,False,measure,violation_code_ready 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_parsed_count_num,int64,False,measure,violation_parsed 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_partial_count_num,int64,False,measure,violation_partial 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_unrecognized_count_num,int64,False,measure,violation_unrecognized 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_month,violation_recorded_rate,double,True,measure,violation_recorded_rate 비율. 행별 비율을 합산하지 않고 관련 분자·분모의 합으로 다시 계산,GOLD-01
+05_fact_violation_coverage_area_period_month,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01
+05_fact_violation_coverage_area_period_year,period_grain_cd,string,False,attribute,MONTH 또는 YEAR. 서로 다른 테이블로 분리하며 함께 합산하지 않음,GOLD-01
+05_fact_violation_coverage_area_period_year,period_start_dtm,date32[day],False,key,집계 월 또는 연도의 시작일,GOLD-01
+05_fact_violation_coverage_area_period_year,period_end_dtm,date32[day],False,attribute,집계 월 또는 연도의 종료일,GOLD-01
+05_fact_violation_coverage_area_period_year,covered_start_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 시작일,GOLD-01
+05_fact_violation_coverage_area_period_year,covered_end_dtm,date32[day],False,attribute,원천 관측 범위와 집계 구간이 겹치는 종료일,GOLD-01
+05_fact_violation_coverage_area_period_year,partial_period_flag,bool,False,measure,원천 관측 범위가 집계 월·연 전체를 덮지 않으면 true,GOLD-01
+05_fact_violation_coverage_area_period_year,community_area_match_status_cd,string,False,key,좌표와 지역 경계의 배정 결과. 미배정 사유를 포함,GOLD-01
+05_fact_violation_coverage_area_period_year,community_area_num,int64,True,key,community_area_num 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_coverage_area_period_year,community_area_name,string,True,attribute,community_area_name 업무 속성. 원천 또는 공용 Silver에서 계승,GOLD-01
+05_fact_violation_coverage_area_period_year,boundary_version,string,False,attribute,지역 경계 원천의 SHA-256으로 고정한 공간 버전,GOLD-01
+05_fact_violation_coverage_area_period_year,code_system_version,string,False,key,2018-07-01 또는 pre_2018-07-01. 분류 변경 전후 코드를 구분,GOLD-01
+05_fact_violation_coverage_area_period_year,era_covered_start_dtm,date32[day],False,attribute,"era_covered_start_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_coverage_area_period_year,era_covered_end_dtm,date32[day],False,attribute,"era_covered_end_dtm 달력 날짜 date32, YYYY-MM-DD",GOLD-01
+05_fact_violation_coverage_area_period_year,evaluated_count_num,int64,False,measure,evaluated 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_recorded_count_num,int64,False,measure,violation_recorded 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_missing_count_num,int64,False,measure,violation_missing 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_code_ready_count_num,int64,False,measure,violation_code_ready 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_parsed_count_num,int64,False,measure,violation_parsed 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_partial_count_num,int64,False,measure,violation_partial 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_unrecognized_count_num,int64,False,measure,violation_unrecognized 대상의 관측 건수. 해당 테이블 grain 안에서만 합산,GOLD-01
+05_fact_violation_coverage_area_period_year,violation_recorded_rate,double,True,measure,violation_recorded_rate 비율. 행별 비율을 합산하지 않고 관련 분자·분모의 합으로 다시 계산,GOLD-01
+05_fact_violation_coverage_area_period_year,community_area_key,string,False,attribute,경계 버전과 지역 번호의 조합. 배정 불가 시 __unknown__,GOLD-01

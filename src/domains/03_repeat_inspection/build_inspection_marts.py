@@ -12,8 +12,8 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from inspection_mart_report import build_report
-from violation_inputs import load_domain02_violations
+from .inspection_mart_report import build_report
+from .violation_inputs import load_domain02_violations
 
 
 PROJECT = Path(__file__).resolve().parents[3]

@@ -3,7 +3,7 @@
 import pandas as pd
 import pyarrow as pa
 
-from common import BRONZE, COLUMNS, INSPECTION_FIELDS, ROOT, RULE_FLAGS, SILVER, TABLE, TRANSFORMS, write_table
+from .common import BRONZE, COLUMNS, INSPECTION_FIELDS, ROOT, RULE_FLAGS, SILVER, TABLE, TRANSFORMS, write_table
 from src.silver.shared_dictionary import load_shared_codes
 
 
@@ -63,7 +63,3 @@ def transform(data, output, _metadata):
     return {"silver_rows": len(clean)}
 
 
-if __name__ == "__main__":
-    from runner import ROOT, run_stage
-
-    run_stage(ROOT, 1)

@@ -2,13 +2,14 @@
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+from datetime import date
 from itertools import islice
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from config import DOMAIN, parquet_name
-from pipeline_io import BATCH_SIZE, ROW, parquet_batches, write_parquet
+from .config import DOMAIN, parquet_name
+from .pipeline_io import BATCH_SIZE, ROW, parquet_batches, write_parquet
 
 
 UNKNOWN = "__unknown__"
@@ -109,7 +110,7 @@ def license_events(path, indexes, inspection_numbers):
                 indexes.establishments[establishment] = (account, site)
             if number:
                 indexes.licenses.add(number)
-            if number in inspection_numbers and start is not None and end is not None and start <= end:
+            if number in inspection_numbers and eligible_period(start, end):
                 indexes.periods[number].append((start, end, key, establishment))
             rows.append({
                 "license_event_key": key,
@@ -124,6 +125,11 @@ def license_events(path, indexes, inspection_numbers):
                 ROW: row,
             })
         yield record_batch(rows, EVENT)
+
+
+def eligible_period(start, end):
+    """Q-DATE-01: retain original dates, exclude unreasonable matching periods."""
+    return start is not None and end is not None and date(1900, 1, 1) <= start <= end <= date(2100, 12, 31)
 
 
 def match_period(number, observed, indexes):
