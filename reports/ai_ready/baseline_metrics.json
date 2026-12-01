@@ -1,0 +1,222 @@
+{
+  "preinspection_failure": {
+    "feature_columns": [
+      "history_status_cd",
+      "days_since_prior_inspection_num",
+      "prior_inspection_count_num",
+      "prior_fail_count_num",
+      "prior_code_observed_inspection_count_num",
+      "prior_fully_parsed_inspection_count_num",
+      "prior_facility_type_cd",
+      "prior_risk_level_cd",
+      "prior_inspection_type_cd",
+      "prior_community_area_key",
+      "prior_area_fail_rate",
+      "prior_area_decision_count_num",
+      "known_valid_license_count_num",
+      "context_status_cd"
+    ],
+    "historical_feature_columns": [
+      "history_status_cd",
+      "days_since_prior_inspection_num",
+      "prior_inspection_count_num",
+      "prior_fail_count_num",
+      "prior_code_observed_inspection_count_num",
+      "prior_fully_parsed_inspection_count_num"
+    ],
+    "evaluation_policy": "fixed chronological split; train-only preprocessing; prequential strictly-earlier histories",
+    "model": "numpy logistic regression; seed 42; 240 minibatches; at most 60000 train rows",
+    "models": {
+      "constant": {
+        "fit_rows": 213919,
+        "train_population_rows": 213919,
+        "feature_count": 0,
+        "validation": {
+          "rows": 31408,
+          "positive": 7316,
+          "positive_rate": 0.23293428425878757,
+          "roc_auc": 0.5,
+          "average_precision": 0.23293428425878757,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        "test": {
+          "rows": 28161,
+          "positive": 5980,
+          "positive_rate": 0.21235041369269558,
+          "roc_auc": 0.5,
+          "average_precision": 0.21235041369269558,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        }
+      },
+      "historical": {
+        "fit_rows": 60000,
+        "train_population_rows": 213919,
+        "feature_count": 6,
+        "validation": {
+          "rows": 31408,
+          "positive": 7316,
+          "positive_rate": 0.23293428425878757,
+          "roc_auc": 0.5802992177244383,
+          "average_precision": 0.27004561701383456,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        "test": {
+          "rows": 28161,
+          "positive": 5980,
+          "positive_rate": 0.21235041369269558,
+          "roc_auc": 0.5730989145399834,
+          "average_precision": 0.24363479265605942,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        }
+      },
+      "enriched": {
+        "fit_rows": 60000,
+        "train_population_rows": 213919,
+        "feature_count": 14,
+        "validation": {
+          "rows": 31408,
+          "positive": 7316,
+          "positive_rate": 0.23293428425878757,
+          "roc_auc": 0.5930660501384024,
+          "average_precision": 0.2797130519236156,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        "test": {
+          "rows": 28161,
+          "positive": 5980,
+          "positive_rate": 0.21235041369269558,
+          "roc_auc": 0.5861296894702884,
+          "average_precision": 0.2528466077107047,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  "next_inspection_violation_recurrence": {
+    "feature_columns": [
+      "history_status_cd",
+      "days_since_prior_inspection_num",
+      "prior_inspection_count_num",
+      "prior_fail_count_num",
+      "prior_code_observed_inspection_count_num",
+      "prior_fully_parsed_inspection_count_num",
+      "base_result_cd",
+      "base_accepted_code_count_num",
+      "code_system_version",
+      "violation_cd",
+      "prior_same_code_inspection_count_num",
+      "prior_facility_type_cd",
+      "prior_risk_level_cd",
+      "prior_inspection_type_cd",
+      "prior_community_area_key",
+      "prior_area_fail_rate",
+      "prior_area_decision_count_num",
+      "known_valid_license_count_num",
+      "context_status_cd"
+    ],
+    "historical_feature_columns": [
+      "history_status_cd",
+      "days_since_prior_inspection_num",
+      "prior_inspection_count_num",
+      "prior_fail_count_num",
+      "prior_code_observed_inspection_count_num",
+      "prior_fully_parsed_inspection_count_num",
+      "base_result_cd",
+      "base_accepted_code_count_num",
+      "code_system_version",
+      "violation_cd",
+      "prior_same_code_inspection_count_num"
+    ],
+    "evaluation_policy": "fixed chronological split; train-only preprocessing; prequential strictly-earlier histories",
+    "model": "numpy logistic regression; seed 42; 240 minibatches; at most 60000 train rows",
+    "models": {
+      "constant": {
+        "fit_rows": 179964,
+        "train_population_rows": 179964,
+        "feature_count": 0,
+        "validation": {
+          "rows": 60099,
+          "positive": 24697,
+          "positive_rate": 0.41093861794705405,
+          "roc_auc": 0.5,
+          "average_precision": 0.41093861794705405,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        },
+        "test": {
+          "rows": 47472,
+          "positive": 19808,
+          "positive_rate": 0.4172564880350522,
+          "roc_auc": 0.5,
+          "average_precision": 0.4172564880350522,
+          "precision": 0.0,
+          "recall": 0.0,
+          "threshold": 0.5
+        }
+      },
+      "historical": {
+        "fit_rows": 60000,
+        "train_population_rows": 179964,
+        "feature_count": 11,
+        "validation": {
+          "rows": 60099,
+          "positive": 24697,
+          "positive_rate": 0.41093861794705405,
+          "roc_auc": 0.6726786056186906,
+          "average_precision": 0.5956087921150959,
+          "precision": 0.6725198412698413,
+          "recall": 0.27448677977082236,
+          "threshold": 0.5
+        },
+        "test": {
+          "rows": 47472,
+          "positive": 19808,
+          "positive_rate": 0.4172564880350522,
+          "roc_auc": 0.6653089685197093,
+          "average_precision": 0.5915037555013344,
+          "precision": 0.6788542766631468,
+          "recall": 0.2596425686591276,
+          "threshold": 0.5
+        }
+      },
+      "enriched": {
+        "fit_rows": 60000,
+        "train_population_rows": 179964,
+        "feature_count": 19,
+        "validation": {
+          "rows": 60099,
+          "positive": 24697,
+          "positive_rate": 0.41093861794705405,
+          "roc_auc": 0.6726224341704928,
+          "average_precision": 0.5954630268054133,
+          "precision": 0.6614325068870524,
+          "recall": 0.2916548568652063,
+          "threshold": 0.5
+        },
+        "test": {
+          "rows": 47472,
+          "positive": 19808,
+          "positive_rate": 0.4172564880350522,
+          "roc_auc": 0.6583351499218991,
+          "average_precision": 0.58550619707495,
+          "precision": 0.6792529989094874,
+          "recall": 0.25156502423263327,
+          "threshold": 0.5
+        }
+      }
+    }
+  }
+}

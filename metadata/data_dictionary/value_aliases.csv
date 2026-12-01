@@ -1,0 +1,9 @@
+table,column,source_value,standard_value,decision_id,reason
+*,city,CHCICAGO,CHICAGO,Q-CITY-01,Chicago spelling correction identified by evaluator
+*,city,CHICAGOO,CHICAGO,Q-CITY-01,Chicago spelling correction identified by evaluator
+*,city,CHIICAGO,CHICAGO,Q-CITY-01,Repeated letter in observed Chicago value
+*,city,CHCIAGO,CHICAGO,Q-CITY-01,Transposed letters in observed Chicago value
+*,city,CHICGAO,CHICAGO,Q-CITY-01,Transposed letters in observed Chicago value
+*,city,CHICGO,CHICAGO,Q-CITY-01,Missing letter in observed Chicago value
+*,facility_type,RESTUARANT,RESTAURANT,Q-TYPE-01,Spelling alias only
+*,facility_type,RESTARUANT,RESTAURANT,Q-TYPE-01,Spelling alias only

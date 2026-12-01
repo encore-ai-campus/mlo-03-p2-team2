@@ -1,0 +1,66 @@
+dataset,source_column,bronze_column,silver_column,action,decision_id,rule,reason,bronze_file,silver_file
+food_inspections,Inspection ID,Inspection ID,inspection_key,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,DBA Name,DBA Name,dba_name,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,AKA Name,AKA Name,aka_name,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,License #,License #,license_number_key,standardize,STD-03,inspection_license_sentinels,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Facility Type,Facility Type,facility_type,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Risk,Risk,risk_level_cd,standardize,STD-06,code_map,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Address,Address,address,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,City,City,city,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,State,State,state_cd,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Zip,Zip,zip_code,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Inspection Date,Inspection Date,inspection_dtm,standardize,STD-05,inspection_date,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Inspection Type,Inspection Type,inspection_type,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Results,Results,result_cd,standardize,STD-06,code_map,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Violations,Violations,violations_text,standardize,STD-02,nonblank_original,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Latitude,Latitude,latitude,standardize,STD-04,coordinate,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Longitude,Longitude,longitude,standardize,STD-04,coordinate,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+food_inspections,Location,Location,location_text,standardize,STD-02,trim,shared analysis input,data/01_bronze/food_inspections.parquet,data/02_silver/food_inspections.parquet
+business_licenses,ID,ID,source_record_id,standardize,D04-N01,trim,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LICENSE ID,LICENSE ID,license_event_key,standardize,D04-N02,positive_id,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,ACCOUNT NUMBER,ACCOUNT NUMBER,account_key,standardize,D04-N02,positive_id,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,SITE NUMBER,SITE NUMBER,site_key,standardize,D04-N02,positive_id,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LEGAL NAME,LEGAL NAME,legal_name,standardize,D04-N01,trim,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,DOING BUSINESS AS NAME,DOING BUSINESS AS NAME,dba_name,standardize,D04-N01,trim,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,ADDRESS,ADDRESS,address,standardize,D04-N01,trim,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,CITY,CITY,city,standardize,D04-N03,upper,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,STATE,STATE,state_cd,standardize,D04-N03,upper,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,ZIP CODE,ZIP CODE,zip_code,standardize,D04-N01,trim,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,WARD,WARD,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,PRECINCT,PRECINCT,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,WARD PRECINCT,WARD PRECINCT,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,POLICE DISTRICT,POLICE DISTRICT,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,COMMUNITY AREA,COMMUNITY AREA,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,COMMUNITY AREA NAME,COMMUNITY AREA NAME,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,NEIGHBORHOOD,NEIGHBORHOOD,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,LICENSE CODE,LICENSE CODE,license_type_key,standardize,D04-N02,positive_id,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LICENSE DESCRIPTION,LICENSE DESCRIPTION,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,BUSINESS ACTIVITY ID,BUSINESS ACTIVITY ID,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,BUSINESS ACTIVITY,BUSINESS ACTIVITY,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,LICENSE NUMBER,LICENSE NUMBER,license_number_key,standardize,D04-N02,positive_id,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,APPLICATION TYPE,APPLICATION TYPE,application_cd,standardize,D04-N03,upper,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,APPLICATION CREATED DATE,APPLICATION CREATED DATE,application_created_dtm,standardize,D04-N04,calendar_date,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,APPLICATION REQUIREMENTS COMPLETE,APPLICATION REQUIREMENTS COMPLETE,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,PAYMENT DATE,PAYMENT DATE,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,CONDITIONAL APPROVAL,CONDITIONAL APPROVAL,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,LICENSE TERM START DATE,LICENSE TERM START DATE,term_start_dtm,standardize,D04-N04,calendar_date,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LICENSE TERM EXPIRATION DATE,LICENSE TERM EXPIRATION DATE,term_end_dtm,standardize,D04-N04,calendar_date,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LICENSE APPROVED FOR ISSUANCE,LICENSE APPROVED FOR ISSUANCE,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,DATE ISSUED,DATE ISSUED,issued_dtm,standardize,D04-N04,calendar_date,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LICENSE STATUS,LICENSE STATUS,recorded_status_cd,standardize,D04-N03,upper,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,LICENSE STATUS CHANGE DATE,LICENSE STATUS CHANGE DATE,status_change_dtm,standardize,D04-N04,calendar_date,shared analysis input,data/01_bronze/business_licenses.parquet,data/02_silver/business_licenses.parquet
+business_licenses,SSA,SSA,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,LATITUDE,LATITUDE,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,LONGITUDE,LONGITUDE,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+business_licenses,LOCATION,LOCATION,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/business_licenses.parquet,
+community_areas,type,type,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,geometry,geometry,geometry,standardize,STD-02,preserve,shared analysis input,data/01_bronze/community_areas.parquet,data/02_silver/community_areas.parquet
+community_areas,:id,:id,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,:version,:version,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,:created_at,:created_at,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,:updated_at,:updated_at,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,area_numbe,area_numbe,community_area_num,standardize,STD-04,area_integer,shared analysis input,data/01_bronze/community_areas.parquet,data/02_silver/community_areas.parquet
+community_areas,community,community,community_area_name,standardize,STD-02,trim_whitespace,shared analysis input,data/01_bronze/community_areas.parquet,data/02_silver/community_areas.parquet
+community_areas,area_num_1,area_num_1,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,shape_area,shape_area,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,
+community_areas,shape_len,shape_len,,bronze_only,SCOPE-01,preserve_in_bronze,outside current shared analysis scope; fully retained and profiled in Bronze,data/01_bronze/community_areas.parquet,

@@ -79,7 +79,9 @@ def test_new_input_counts_are_calculated(tmp_path):
 
 
 def test_published_keys_survive_new_types_and_disappearing_pairs(tmp_path):
-    original = pq.read_table(gold.PROJECT_ROOT / DIM_RELATIVE).to_pylist()
+    registry_seed = gold.read_key_registry(gold.SEED_PATH)
+    original = [dict(violation_key=key, violation_code=code, violation_description=description)
+                for (code, description), key in sorted(registry_seed.items(), key=lambda item:item[1])]
     assert len(original) == 110
     registry = tmp_path / "registry.csv"
     snapshot = tmp_path / "accepted.parquet"

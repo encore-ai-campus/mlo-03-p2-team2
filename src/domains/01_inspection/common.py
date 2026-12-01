@@ -2,12 +2,9 @@
 
 from hashlib import file_digest
 from pathlib import Path
-import sys
 
 
 ROOT = Path(__file__).resolve().parents[3]
-if not __package__ and str(ROOT) not in sys.path:
-    sys.path.append(str(ROOT))
 
 from src.silver.shared_dictionary import CODE_MAP, load_shared_columns
 

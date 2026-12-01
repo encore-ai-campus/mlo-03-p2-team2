@@ -1,0 +1,12 @@
+domain,logical_type,storage_format,null_policy,range_or_reference
+identifier,string,Arrow string or large_string,declared FK uses unknown dimension where applicable,declared primary or foreign key
+calendar_date,date,date32,missing allowed by column contract,YYYY-MM-DD
+business_date,date,date32,invalid business range is retained with a flag,1900-01-01 through 2100-12-31 review boundary
+count,integer,int32 or int64,according to column contract,nonnegative except explicit signed differences
+rate,number,float64,null when denominator is zero,0 through 1
+flag,boolean,bool,null only when observation is unavailable,true or false
+latitude,number,float64,null plus quality flag for invalid value,-90 through 90
+longitude,number,float64,null plus quality flag for invalid value,-180 through 180
+text,string,Arrow string or large_string,blank standardized to null except nonblank original text,source provenance retained
+code,string,Arrow string or large_string,unregistered value has a quality flag,shared or Gold code dictionary
+zip,string,Arrow string or large_string,invalid value becomes null with a quality flag,5 digits or 5 digits hyphen 4 digits

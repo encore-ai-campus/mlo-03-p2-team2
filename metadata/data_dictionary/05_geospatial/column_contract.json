@@ -2,8 +2,8 @@
   "version": "1.2-geographic-team-draft",
   "mapping_version": "team-integration-draft-20261120",
   "basis": [
-    "docs/domains/05_geospatial/model.md",
-    "metadata/data_dictionary/05_geospatial/column_mapping.csv"
+    "docs/standardization.md",
+    "metadata/data_dictionary/shared_silver_columns.csv"
   ],
   "datasets": {
     "food_inspections": {
@@ -266,5 +266,5 @@
       ]
     }
   },
-  "scope": "Food inspections and community-area boundary snapshot"
+  "scope": "internal domain computation; the public canonical schema is metadata/data_dictionary/gold_columns.csv"
 }

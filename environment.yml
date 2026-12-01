@@ -6,6 +6,4 @@ dependencies:
   - python=3.14
   - pip
   - pip:
-      - -r src/domains/04_license/requirements.txt
-      - -r src/domains/05_geospatial/requirements.txt
-      - pytest==9.0.2
+      - -r requirements.txt

@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from common import AI_READY, DECISIONS, GOLD, GRAIN, MIN_DECISIONS, PERFORMANCE_DETAIL, write_table
+from .common import AI_READY, DECISIONS, GOLD, GRAIN, MIN_DECISIONS, PERFORMANCE_DETAIL, write_table
 
 
 def transform(data, output, metadata):
@@ -28,7 +28,3 @@ def transform(data, output, metadata):
     }
 
 
-if __name__ == "__main__":
-    from runner import ROOT, run_stage
-
-    run_stage(ROOT, 4)

@@ -25,11 +25,11 @@ class Source:
 
     @property
     def output(self) -> Path:
-        return BRONZE_ROOT / self.name / f"{self.name}.parquet"
+        return BRONZE_ROOT / f"{self.name}.parquet"
 
 
 SOURCES = (
-    Source("food_inspections", "food_inspections/food_inspections.csv", 318_627, "csv"),
-    Source("business_licenses", "business_licenses/business_licenses.csv", 1_212_282, "csv"),
-    Source("community_areas", "community_areas/community_areas.csv", 77, "csv"),
+    Source("food_inspections", "food_inspections.csv", 318_627, "csv"),
+    Source("business_licenses", "business_licenses.csv", 1_212_132, "csv"),
+    Source("community_areas", "community_areas.geojson", 77, "geojson"),
 )

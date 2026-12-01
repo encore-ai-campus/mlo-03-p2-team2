@@ -6,7 +6,7 @@ import pyarrow.parquet as pq
 import pytest
 
 from src.silver.shared_dictionary import CODE_MAP, SHARED_COLUMNS, load_shared_codes, load_shared_columns
-from src.silver.validate_integration_silver import verify_schema
+from src.silver.shared_dictionary import verify_schema
 
 
 ROOT = Path(__file__).resolve().parents[2]

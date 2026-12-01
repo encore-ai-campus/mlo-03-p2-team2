@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "loaded_at": "2026-11-23T00:29:09Z",
+  "origin": {
+    "food_inspections": {
+      "sha256": "B43BEB7FAE834A8698CA162004CAF2929CB2ECA7FF75C27B4DB6BF07AA103C98",
+      "rows": 318627
+    },
+    "business_licenses": {
+      "sha256": "783354424BEBE4D367BD3A0F9CDC63A846FAE28D50580B9CCF89590D10CC61BB",
+      "rows": 1212132
+    },
+    "community_areas": {
+      "sha256": "C4B9C42ADC19BACA0A9C6EE3E84B302D40073D3AD99EE3D8B101D5D8217B0D16",
+      "rows": 77
+    }
+  }
+}

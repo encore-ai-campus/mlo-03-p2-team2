@@ -13,8 +13,8 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from geographic_gold import ALL_AREA_STATUSES, GOLD_ARTIFACTS, ratio
-from geographic_medallion import (
+from .geographic_gold import ALL_AREA_STATUSES, GOLD_ARTIFACTS, ratio
+from .geographic_medallion import (
     AI_READY_DIR, PROJECT, check, digest_json, publish, read_json, sha256_file,
     utc_now, verify_artifacts, write_json, write_table,
 )

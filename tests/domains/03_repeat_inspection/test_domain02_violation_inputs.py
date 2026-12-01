@@ -11,10 +11,12 @@ import pyarrow.parquet as pq
 
 
 DOMAIN = Path(__file__).resolve().parents[3] / "src" / "domains" / "03_repeat_inspection"
-sys.path.insert(0, str(DOMAIN))
+from importlib import import_module
+violation_inputs = import_module("src.domains.03_repeat_inspection.violation_inputs")
+marts = import_module("src.domains.03_repeat_inspection.build_inspection_marts")
 
-from violation_inputs import ACCEPTED, QUARANTINE, RECONCILIATION, load_domain02_violations
-from build_inspection_marts import inspection_metadata
+ACCEPTED, QUARANTINE, RECONCILIATION, load_domain02_violations = (getattr(violation_inputs, name) for name in ("ACCEPTED", "QUARANTINE", "RECONCILIATION", "load_domain02_violations"))
+inspection_metadata = marts.inspection_metadata
 
 
 class Domain02ViolationInputTests(unittest.TestCase):

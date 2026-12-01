@@ -22,8 +22,8 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import shapely
 
-from geographic_boundary import BOUNDARY_FIELDS, boundary_records
-from silver_spatial import assign_community_areas
+from .geographic_boundary import BOUNDARY_FIELDS, boundary_records
+from .silver_spatial import assign_community_areas
 
 
 PROJECT = Path(__file__).resolve().parents[3]
@@ -498,7 +498,7 @@ def inspection_summary(geography, inspection_dates):
 
 
 def derive_analysis_tables(directory, spatial):
-    from silver_violations import parse_violations
+    from .silver_violations import parse_violations
 
     selected = pq.read_table(directory / "food_inspections.parquet", columns=[
         "inspection_key", "inspection_dtm", "source_row_num", "batch_id", "violations_text",

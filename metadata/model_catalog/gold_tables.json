@@ -1,0 +1,221 @@
+[
+  {
+    "table": "dim_community_area",
+    "path": "data/03_gold/dimensions/dim_community_area.parquet",
+    "rows": 78,
+    "grain": [
+      "community_area_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_date",
+    "path": "data/03_gold/dimensions/dim_date.parquet",
+    "rows": 8175,
+    "grain": [
+      "date_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_establishment",
+    "path": "data/03_gold/dimensions/dim_establishment.parquet",
+    "rows": 283880,
+    "grain": [
+      "establishment_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_facility_type",
+    "path": "data/03_gold/dimensions/dim_facility_type.parquet",
+    "rows": 473,
+    "grain": [
+      "facility_type_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_inspection_type",
+    "path": "data/03_gold/dimensions/dim_inspection_type.parquet",
+    "rows": 99,
+    "grain": [
+      "inspection_type_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_license",
+    "path": "data/03_gold/dimensions/dim_license.parquet",
+    "rows": 350804,
+    "grain": [
+      "license_number_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_result",
+    "path": "data/03_gold/dimensions/dim_result.parquet",
+    "rows": 7,
+    "grain": [
+      "result_cd_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_risk_level",
+    "path": "data/03_gold/dimensions/dim_risk_level.parquet",
+    "rows": 5,
+    "grain": [
+      "risk_level_cd_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "dim_violation",
+    "path": "data/03_gold/dimensions/dim_violation.parquet",
+    "rows": 110,
+    "grain": [
+      "violation_key"
+    ],
+    "kind": "dimension"
+  },
+  {
+    "table": "01_fact_inspection",
+    "path": "data/03_gold/facts/01_fact_inspection.parquet",
+    "rows": 318627,
+    "grain": [
+      "inspection_key"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "02_fact_inspection_violation",
+    "path": "data/03_gold/facts/02_fact_inspection_violation.parquet",
+    "rows": 1029281,
+    "grain": [
+      "source_row_num",
+      "item_sequence_num"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "03_fact_reinspection",
+    "path": "data/03_gold/facts/03_fact_reinspection.parquet",
+    "rows": 61344,
+    "grain": [
+      "base_inspection_key"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "03_fact_repeat_violation",
+    "path": "data/03_gold/facts/03_fact_repeat_violation.parquet",
+    "rows": 444768,
+    "grain": [
+      "base_inspection_key",
+      "code_system_version",
+      "violation_cd"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "04_fact_inspection_license_match",
+    "path": "data/03_gold/facts/04_fact_inspection_license_match.parquet",
+    "rows": 318627,
+    "grain": [
+      "inspection_key"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "04_fact_license_event",
+    "path": "data/03_gold/facts/04_fact_license_event.parquet",
+    "rows": 1212132,
+    "grain": [
+      "license_event_key"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "05_fact_inspection_area",
+    "path": "data/03_gold/facts/05_fact_inspection_area.parquet",
+    "rows": 318627,
+    "grain": [
+      "inspection_key"
+    ],
+    "kind": "fact"
+  },
+  {
+    "table": "05_fact_inspection_area_period_month",
+    "path": "data/03_gold/marts/05_geospatial/05_fact_inspection_area_period_month.parquet",
+    "rows": 16443,
+    "grain": [
+      "period_start_dtm",
+      "community_area_match_status_cd",
+      "community_area_num"
+    ],
+    "kind": "mart"
+  },
+  {
+    "table": "05_fact_inspection_area_period_year",
+    "path": "data/03_gold/marts/05_geospatial/05_fact_inspection_area_period_year.parquet",
+    "rows": 1377,
+    "grain": [
+      "period_start_dtm",
+      "community_area_match_status_cd",
+      "community_area_num"
+    ],
+    "kind": "mart"
+  },
+  {
+    "table": "05_fact_violation_area_period_month",
+    "path": "data/03_gold/marts/05_geospatial/05_fact_violation_area_period_month.parquet",
+    "rows": 236385,
+    "grain": [
+      "period_start_dtm",
+      "community_area_match_status_cd",
+      "community_area_num",
+      "code_system_version",
+      "violation_cd"
+    ],
+    "kind": "mart"
+  },
+  {
+    "table": "05_fact_violation_area_period_year",
+    "path": "data/03_gold/marts/05_geospatial/05_fact_violation_area_period_year.parquet",
+    "rows": 44084,
+    "grain": [
+      "period_start_dtm",
+      "community_area_match_status_cd",
+      "community_area_num",
+      "code_system_version",
+      "violation_cd"
+    ],
+    "kind": "mart"
+  },
+  {
+    "table": "05_fact_violation_coverage_area_period_month",
+    "path": "data/03_gold/marts/05_geospatial/05_fact_violation_coverage_area_period_month.parquet",
+    "rows": 16443,
+    "grain": [
+      "period_start_dtm",
+      "community_area_match_status_cd",
+      "community_area_num",
+      "code_system_version"
+    ],
+    "kind": "mart"
+  },
+  {
+    "table": "05_fact_violation_coverage_area_period_year",
+    "path": "data/03_gold/marts/05_geospatial/05_fact_violation_coverage_area_period_year.parquet",
+    "rows": 1458,
+    "grain": [
+      "period_start_dtm",
+      "community_area_match_status_cd",
+      "community_area_num",
+      "code_system_version"
+    ],
+    "kind": "mart"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "baseline_commit": "3dda023",
+  "origin": {
+    "business_licenses": {
+      "rows": 1212132,
+      "sha256": "783354424BEBE4D367BD3A0F9CDC63A846FAE28D50580B9CCF89590D10CC61BB"
+    },
+    "community_areas": {
+      "rows": 77,
+      "sha256": "C4B9C42ADC19BACA0A9C6EE3E84B302D40073D3AD99EE3D8B101D5D8217B0D16"
+    },
+    "food_inspections": {
+      "rows": 318627,
+      "sha256": "B43BEB7FAE834A8698CA162004CAF2929CB2ECA7FF75C27B4DB6BF07AA103C98"
+    }
+  },
+  "training": {
+    "01_preinspection_failure.parquet": {
+      "columns": [
+        "inspection_key",
+        "license_number_key",
+        "source_row_num",
+        "prediction_dtm",
+        "split_cd",
+        "history_status_cd",
+        "latest_prior_inspection_dtm",
+        "days_since_prior_inspection_num",
+        "prior_inspection_count_num",
+        "prior_fail_count_num",
+        "prior_code_observed_inspection_count_num",
+        "prior_fully_parsed_inspection_count_num",
+        "label_observed_dtm",
+        "label_fail_flag"
+      ],
+      "ordered_values_sha256": "e3448f41817cb03dd8fe3ed66ef7f1724ea964dad5c2d4ba83607dac72d76f32",
+      "parquet_sha256": "347daa64e1ed72df8cb06ad0b7f3afe5986f474bdf544df8ca2b484f6aefb3d0",
+      "rows": 273488,
+      "types": [
+        "string",
+        "string",
+        "int64",
+        "date32[day]",
+        "string",
+        "string",
+        "date32[day]",
+        "int32",
+        "int32",
+        "int32",
+        "int32",
+        "int32",
+        "date32[day]",
+        "bool"
+      ]
+    },
+    "03_next_inspection_violation_recurrence.parquet": {
+      "columns": [
+        "inspection_key",
+        "license_number_key",
+        "source_row_num",
+        "prediction_dtm",
+        "split_cd",
+        "history_status_cd",
+        "latest_prior_inspection_dtm",
+        "days_since_prior_inspection_num",
+        "prior_inspection_count_num",
+        "prior_fail_count_num",
+        "prior_code_observed_inspection_count_num",
+        "prior_fully_parsed_inspection_count_num",
+        "base_result_cd",
+        "base_accepted_code_count_num",
+        "code_system_version",
+        "violation_cd",
+        "prior_same_code_inspection_count_num",
+        "followup_inspection_key",
+        "label_observed_dtm",
+        "label_repeat_flag"
+      ],
+      "ordered_values_sha256": "30303ff39214a48c4731d41dc5145c5d6cccaf4a59217c1863f496947e2a2369",
+      "parquet_sha256": "6ef5fe6bf00e5249c0edbc80cacefb42cded9e2c6f9b259579abc5b57833fd44",
+      "rows": 287535,
+      "types": [
+        "string",
+        "string",
+        "int64",
+        "date32[day]",
+        "string",
+        "string",
+        "date32[day]",
+        "int32",
+        "int32",
+        "int32",
+        "int32",
+        "int32",
+        "string",
+        "int32",
+        "string",
+        "string",
+        "int32",
+        "string",
+        "date32[day]",
+        "bool"
+      ]
+    }
+  }
+}

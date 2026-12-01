@@ -51,7 +51,7 @@ def test_shared_geography_uses_inputs_and_links_releases(tmp_path):
     verification_path = violations / "verification.json"
     verification_path.write_text(json.dumps(verification), encoding="utf-8")
     data = tmp_path / "output"
-    command = [sys.executable, str(SCRIPT), "--inspection-silver", str(inspections), "--area-silver", str(areas),
+    command = [sys.executable, "-m", "src.domains.05_geospatial.geographic_shared", "--inspection-silver", str(inspections), "--area-silver", str(areas),
                "--violations-dir", str(violations), "--data-dir", str(data), "--inspection-sha256", source_hash,
                "--boundary-sha256", boundary_hash]
     result = subprocess.run(command, capture_output=True, text=True)

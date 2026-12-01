@@ -3,7 +3,7 @@
 import pandas as pd
 import pyarrow as pa
 
-from common import DECISIONS, GOLD, GRAIN, MIN_DECISIONS, PERFORMANCE_DETAIL, SILVER, VALIDATED, write_table
+from .common import DECISIONS, GOLD, GRAIN, MIN_DECISIONS, PERFORMANCE_DETAIL, SILVER, VALIDATED, write_table
 
 
 def summarize(frame, group):
@@ -93,7 +93,3 @@ def transform(data, output, metadata):
     return build_gold(selected, output / GOLD)
 
 
-if __name__ == "__main__":
-    from runner import ROOT, run_stage
-
-    run_stage(ROOT, 3)

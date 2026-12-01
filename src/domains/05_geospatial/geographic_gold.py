@@ -14,17 +14,17 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from geographic_integration import (
+from .geographic_integration import (
     AREA_FIELDS, SHARED_SILVER_ARTIFACTS, load_shared_inputs, read_shared_geography, read_shared_violation_codes,
     read_typed, shared_files, shared_fingerprints,
 )
-from geographic_medallion import (
+from .geographic_medallion import (
     BRONZE_DIR, BRONZE_FORMAT_VERSION, GOLD_DIR, LOCAL_SOURCE_DIR, PROJECT, SILVER_ARTIFACTS, SILVER_DIR,
     SOURCE_DIR, check, contract_and_codes,
     digest_json, identity, publish, read_json, rules_identity, sha256_file, source_inventory,
     utc_now, verify_artifacts, write_json, write_table,
 )
-from silver_violations import FROM_CHANGE, PRE_CHANGE, PROCEDURE_CHANGE, SOURCE_START
+from .silver_violations import FROM_CHANGE, PRE_CHANGE, PROCEDURE_CHANGE, SOURCE_START
 
 
 AREA_KEYS = ["community_area_match_status", "community_area_num"]

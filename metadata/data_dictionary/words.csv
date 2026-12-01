@@ -1,0 +1,18 @@
+word,korean,meaning
+inspection,점검,한 번의 식품위생 점검 사건
+license,면허,점검과 인허가 기록을 연결하는 면허번호 개념
+event,이력 사건,발급 갱신 등 개별 인허가 기록
+establishment,사업장,사업자 계정과 사이트 조합의 영업 장소
+violation,위반,분류 버전 안에서 정의한 위생 위반
+fail,불합격,FAIL로 판정된 점검 결과
+decision,판정,PASS 또는 PASS W/ CONDITIONS 또는 FAIL의 평가 결과
+comparison,비교,기준 점검과 후속 점검의 관측 가능 비교
+reinspection,재점검,기준 불합격 점검 이후에 관측한 후속 검사
+repeat,재관측,같은 버전과 코드가 후속 점검에서 관측됨
+community_area,커뮤니티 지역,경계 스냅샷으로 배정한 행정 통계 지역
+count,건수,선언된 행 단위에서 센 관측 수
+rate,비율,분자와 분모의 몫이며 합산 대상이 아님
+source,원천,원본 입력과 계보 추적 기준
+prior,이전,예측 기준일보다 앞선 달력일에 관측된 값
+key,식별 연결 키,정의된 테이블의 행을 참조하는 표준 식별자
+code,범주 코드,허용 코드표 안에서 뜻을 구분하는 값

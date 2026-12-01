@@ -1,0 +1,95 @@
+rule_id,decision_id,dataset,column,dimension,denominator,bronze_violations,bronze_percent,silver_violations,silver_percent,action,examples
+Q-MISSING,STD-02,food_inspections,inspection_key,completeness,318627,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,STD-02,food_inspections,inspection_key,consistency,318627,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,food_inspections,dba_name,completeness,318627,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,STD-02,food_inspections,dba_name,consistency,318627,3,0.000942,0,0.0,normalize_representation,"[{""source_row_num"": 8428, ""bronze"": ""  JIMMY FAMOUS BURGER"", ""silver"": ""JIMMY FAMOUS BURGER""}, {""source_row_num"": 12900, ""bronze"": ""  JIMMY FAMOUS BURGER"", ""silver"": ""JIMMY FAMOUS BURGER""}, {""source_row_num"": 28681, ""bronze"": ""  UNI UNI DOWNTOWN"", ""silver"": ""UNI UNI DOWNTOWN""}]"
+Q-MISSING,STD-02,food_inspections,aka_name,completeness,318627,2425,0.761078,2425,0.761078,retain_null_or_null_invalid,"[{""source_row_num"": 584, ""bronze"": """", ""silver"": null}, {""source_row_num"": 735, ""bronze"": """", ""silver"": null}, {""source_row_num"": 1599, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,aka_name,consistency,318627,3,0.000942,0,0.0,normalize_representation,"[{""source_row_num"": 8428, ""bronze"": ""  JIMMY FAMOUS BURGER"", ""silver"": ""JIMMY FAMOUS BURGER""}, {""source_row_num"": 12900, ""bronze"": ""  JIMMY FAMOUS BURGER"", ""silver"": ""JIMMY FAMOUS BURGER""}, {""source_row_num"": 28681, ""bronze"": ""  UNI UNI"", ""silver"": ""UNI UNI""}]"
+Q-MISSING,STD-02,food_inspections,license_number_key,completeness,318627,19,0.005963,860,0.269908,retain_null_or_null_invalid,"[{""source_row_num"": 1079, ""bronze"": ""0"", ""silver"": null}, {""source_row_num"": 1087, ""bronze"": ""0"", ""silver"": null}, {""source_row_num"": 1274, ""bronze"": ""0"", ""silver"": null}]"
+Q-REPRESENTATION,STD-03,food_inspections,license_number_key,consistency,318627,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,food_inspections,facility_type,completeness,318627,5358,1.68159,5358,1.68159,retain_null_or_null_invalid,"[{""source_row_num"": 77, ""bronze"": """", ""silver"": null}, {""source_row_num"": 80, ""bronze"": """", ""silver"": null}, {""source_row_num"": 207, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,facility_type,consistency,318627,308533,96.832032,0,0.0,normalize_representation,"[{""source_row_num"": 1, ""bronze"": ""Restaurant"", ""silver"": ""RESTAURANT""}, {""source_row_num"": 2, ""bronze"": ""Restaurant"", ""silver"": ""RESTAURANT""}, {""source_row_num"": 3, ""bronze"": ""Children's Services Facility"", ""silver"": ""CHILDREN'S SERVICES FACILITY""}]"
+Q-MISSING,STD-02,food_inspections,risk_level_cd,completeness,318627,88,0.027619,88,0.027619,retain_null_or_null_invalid,"[{""source_row_num"": 367, ""bronze"": """", ""silver"": null}, {""source_row_num"": 7128, ""bronze"": """", ""silver"": null}, {""source_row_num"": 7222, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-06,food_inspections,risk_level_cd,consistency,318627,318539,99.972381,0,0.0,normalize_representation,"[{""source_row_num"": 1, ""bronze"": ""Risk 2 (Medium)"", ""silver"": ""RISK_2""}, {""source_row_num"": 2, ""bronze"": ""Risk 1 (High)"", ""silver"": ""RISK_1""}, {""source_row_num"": 3, ""bronze"": ""Risk 1 (High)"", ""silver"": ""RISK_1""}]"
+Q-MISSING,STD-02,food_inspections,address,completeness,318627,3,0.000942,3,0.000942,retain_null_or_null_invalid,"[{""source_row_num"": 193285, ""bronze"": "" "", ""silver"": null}, {""source_row_num"": 312837, ""bronze"": "" "", ""silver"": null}, {""source_row_num"": 314315, ""bronze"": "" "", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,address,consistency,318627,246272,77.291629,0,0.0,normalize_representation,"[{""source_row_num"": 34891, ""bronze"": ""3449 W ARTHINGTON ST "", ""silver"": ""3449 W ARTHINGTON ST""}, {""source_row_num"": 34899, ""bronze"": ""620 N Sawyer AVE "", ""silver"": ""620 N Sawyer AVE""}, {""source_row_num"": 34986, ""bronze"": ""1547 N ASHLAND AVE "", ""silver"": ""1547 N ASHLAND AVE""}]"
+Q-MISSING,STD-02,food_inspections,city,completeness,318627,184,0.057748,184,0.057748,retain_null_or_null_invalid,"[{""source_row_num"": 570, ""bronze"": """", ""silver"": null}, {""source_row_num"": 1579, ""bronze"": """", ""silver"": null}, {""source_row_num"": 2534, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,city,consistency,318627,759,0.23821,0,0.0,normalize_representation,"[{""source_row_num"": 85, ""bronze"": ""Chicago"", ""silver"": ""CHICAGO""}, {""source_row_num"": 460, ""bronze"": ""Chicago"", ""silver"": ""CHICAGO""}, {""source_row_num"": 467, ""bronze"": ""Chicago"", ""silver"": ""CHICAGO""}]"
+Q-ALIAS-APPLIED,Q-CITY-01,food_inspections,city,validity,318627,14,0.004394,0,0.0,standardize,"[{""source_row_num"": 15771, ""bronze"": ""CHICAGOO"", ""silver"": ""CHICAGO""}, {""source_row_num"": 16197, ""bronze"": ""CHICAGOO"", ""silver"": ""CHICAGO""}, {""source_row_num"": 35709, ""bronze"": ""CHICAGOO"", ""silver"": ""CHICAGO""}]"
+Q-MISSING,STD-02,food_inspections,state_cd,completeness,318627,76,0.023852,76,0.023852,retain_null_or_null_invalid,"[{""source_row_num"": 1579, ""bronze"": """", ""silver"": null}, {""source_row_num"": 2355, ""bronze"": """", ""silver"": null}, {""source_row_num"": 2578, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,state_cd,consistency,318627,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,food_inspections,zip_code,completeness,318627,42,0.013182,42,0.013182,retain_null_or_null_invalid,"[{""source_row_num"": 5092, ""bronze"": """", ""silver"": null}, {""source_row_num"": 15393, ""bronze"": """", ""silver"": null}, {""source_row_num"": 25020, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,zip_code,consistency,318627,0,0.0,0,0.0,normalize_representation,[]
+Q-INVALID-ZIP,Q-ZIP-01,food_inspections,zip_code,validity,318627,0,0.0,0,0.0,standardize,[]
+Q-MISSING,STD-02,food_inspections,inspection_dtm,completeness,318627,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-OUTSIDE-BUSINESS-RANGE,Q-DATE-01,food_inspections,inspection_dtm,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-MISSING,STD-02,food_inspections,inspection_type,completeness,318627,1,0.000314,1,0.000314,retain_null_or_null_invalid,"[{""source_row_num"": 187586, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,inspection_type,consistency,318627,318506,99.962025,0,0.0,normalize_representation,"[{""source_row_num"": 1, ""bronze"": ""License"", ""silver"": ""LICENSE""}, {""source_row_num"": 2, ""bronze"": ""Complaint Re-Inspection"", ""silver"": ""COMPLAINT RE-INSPECTION""}, {""source_row_num"": 3, ""bronze"": ""Canvass"", ""silver"": ""CANVASS""}]"
+Q-MISSING,STD-02,food_inspections,result_cd,completeness,318627,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,STD-06,food_inspections,result_cd,consistency,318627,318627,100.0,0,0.0,normalize_representation,"[{""source_row_num"": 1, ""bronze"": ""Pass w/ Conditions"", ""silver"": ""PASS W/ CONDITIONS""}, {""source_row_num"": 2, ""bronze"": ""Pass"", ""silver"": ""PASS""}, {""source_row_num"": 3, ""bronze"": ""Pass"", ""silver"": ""PASS""}]"
+Q-MISSING,STD-02,food_inspections,violations_text,completeness,318627,90022,28.253098,90022,28.253098,retain_null_or_null_invalid,"[{""source_row_num"": 2, ""bronze"": """", ""silver"": null}, {""source_row_num"": 5, ""bronze"": """", ""silver"": null}, {""source_row_num"": 6, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,violations_text,consistency,318627,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,food_inspections,latitude,completeness,318627,1065,0.334247,1065,0.334247,retain_null_or_null_invalid,"[{""source_row_num"": 22, ""bronze"": """", ""silver"": null}, {""source_row_num"": 970, ""bronze"": """", ""silver"": null}, {""source_row_num"": 1394, ""bronze"": """", ""silver"": null}]"
+Q-MISSING,STD-02,food_inspections,longitude,completeness,318627,1065,0.334247,1065,0.334247,retain_null_or_null_invalid,"[{""source_row_num"": 22, ""bronze"": """", ""silver"": null}, {""source_row_num"": 970, ""bronze"": """", ""silver"": null}, {""source_row_num"": 1394, ""bronze"": """", ""silver"": null}]"
+Q-MISSING,STD-02,food_inspections,location_text,completeness,318627,1065,0.334247,1065,0.334247,retain_null_or_null_invalid,"[{""source_row_num"": 22, ""bronze"": """", ""silver"": null}, {""source_row_num"": 970, ""bronze"": """", ""silver"": null}, {""source_row_num"": 1394, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,STD-02,food_inspections,location_text,consistency,318627,0,0.0,0,0.0,normalize_representation,[]
+Q-INSPECTION-EXACT-DUPLICATE,QUALITY-01,food_inspections,inspection_record,uniqueness,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-CONFLICTING-INSPECTION-KEY,QUALITY-01,food_inspections,inspection_record,uniqueness,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-INVALID-INSPECTION-KEY,STD-02,food_inspections,inspection_record,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-INVALID-INSPECTION-DATE,STD-02,food_inspections,inspection_record,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-INVALID-LATITUDE,STD-02,food_inspections,inspection_record,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-INVALID-LONGITUDE,STD-02,food_inspections,inspection_record,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-UNMAPPED-RESULT-CD,STD-06,food_inspections,inspection_record,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-UNMAPPED-RISK-LEVEL-CD,STD-06,food_inspections,inspection_record,validity,318627,0,0.0,0,0.0,flag_and_preserve,[]
+Q-INSPECTION-REVIEW-RISK-LEVEL-CD,STD-06,food_inspections,inspection_record,validity,318627,90,0.028246,90,0.028246,flag_and_preserve,"[{""source_row_num"": 207}, {""source_row_num"": 283}, {""source_row_num"": 437}]"
+Q-MISSING,STD-02,business_licenses,source_record_id,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N01,business_licenses,source_record_id,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,license_event_key,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N02,business_licenses,license_event_key,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,license_number_key,completeness,1212132,1,8.2e-05,1,8.2e-05,retain_null_or_null_invalid,"[{""source_row_num"": 993501, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,D04-N02,business_licenses,license_number_key,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,account_key,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N02,business_licenses,account_key,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,site_key,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N02,business_licenses,site_key,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,legal_name,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N01,business_licenses,legal_name,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,dba_name,completeness,1212132,0,0.0,398,0.032835,retain_null_or_null_invalid,"[{""source_row_num"": 826, ""bronze"": ""N/A"", ""silver"": null}, {""source_row_num"": 877, ""bronze"": ""N/A"", ""silver"": null}, {""source_row_num"": 1623, ""bronze"": ""N/A"", ""silver"": null}]"
+Q-REPRESENTATION,D04-N01,business_licenses,dba_name,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-PLACEHOLDER-MISSING,Q-TEXT-01,business_licenses,dba_name,completeness,1212132,398,0.032835,0,0.0,standardize,"[{""source_row_num"": 826, ""bronze"": ""N/A"", ""silver"": null}, {""source_row_num"": 877, ""bronze"": ""N/A"", ""silver"": null}, {""source_row_num"": 1623, ""bronze"": ""N/A"", ""silver"": null}]"
+Q-MISSING,STD-02,business_licenses,address,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N01,business_licenses,address,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,city,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N03,business_licenses,city,consistency,1212132,68,0.00561,0,0.0,normalize_representation,"[{""source_row_num"": 3813, ""bronze"": ""CHIICAGO"", ""silver"": ""CHICAGO""}, {""source_row_num"": 15012, ""bronze"": ""HICKORY  HILLS"", ""silver"": ""HICKORY HILLS""}, {""source_row_num"": 24887, ""bronze"": ""MONTEGO  BAY ST JAMES JAMAICA"", ""silver"": ""MONTEGO BAY ST JAMES JAMAICA""}]"
+Q-ALIAS-APPLIED,Q-CITY-01,business_licenses,city,validity,1212132,18,0.001485,0,0.0,standardize,"[{""source_row_num"": 3813, ""bronze"": ""CHIICAGO"", ""silver"": ""CHICAGO""}, {""source_row_num"": 40327, ""bronze"": ""CHIICAGO"", ""silver"": ""CHICAGO""}, {""source_row_num"": 65000, ""bronze"": ""CHIICAGO"", ""silver"": ""CHICAGO""}]"
+Q-MISSING,STD-02,business_licenses,state_cd,completeness,1212132,12,0.00099,12,0.00099,retain_null_or_null_invalid,"[{""source_row_num"": 334703, ""bronze"": """", ""silver"": null}, {""source_row_num"": 407798, ""bronze"": """", ""silver"": null}, {""source_row_num"": 456400, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,D04-N03,business_licenses,state_cd,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,zip_code,completeness,1212132,329,0.027142,495,0.040837,retain_null_or_null_invalid,"[{""source_row_num"": 3427, ""bronze"": """", ""silver"": null}, {""source_row_num"": 3490, ""bronze"": """", ""silver"": null}, {""source_row_num"": 4129, ""bronze"": """", ""silver"": null}]"
+Q-REPRESENTATION,D04-N01,business_licenses,zip_code,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-INVALID-ZIP,Q-ZIP-01,business_licenses,zip_code,validity,1212132,166,0.013695,0,0.0,standardize,"[{""source_row_num"": 6578, ""bronze"": ""JMCJS"", ""silver"": null}, {""source_row_num"": 23474, ""bronze"": ""INDIA"", ""silver"": null}, {""source_row_num"": 23488, ""bronze"": ""H3P3C"", ""silver"": null}]"
+Q-MISSING,STD-02,business_licenses,license_type_key,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N02,business_licenses,license_type_key,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,business_licenses,application_cd,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N03,business_licenses,application_cd,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-UNREGISTERED-CODE,STD-06,business_licenses,application_cd,validity,1212132,0,0.0,0,0.0,standardize,[]
+Q-REVIEW-CODE,STD-06,business_licenses,application_cd,validity,1212132,0,0.0,0,0.0,flag_and_preserve,[]
+Q-MISSING,STD-02,business_licenses,issued_dtm,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-OUTSIDE-BUSINESS-RANGE,Q-DATE-01,business_licenses,issued_dtm,validity,1212132,0,0.0,0,0.0,flag_and_preserve,[]
+Q-MISSING,STD-02,business_licenses,recorded_status_cd,completeness,1212132,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,D04-N03,business_licenses,recorded_status_cd,consistency,1212132,0,0.0,0,0.0,normalize_representation,[]
+Q-UNREGISTERED-CODE,STD-06,business_licenses,recorded_status_cd,validity,1212132,0,0.0,0,0.0,standardize,[]
+Q-REVIEW-CODE,STD-06,business_licenses,recorded_status_cd,validity,1212132,1,8.2e-05,1,8.2e-05,flag_and_preserve,"[{""source_row_num"": 255595, ""bronze"": ""INQ"", ""silver"": ""INQ""}]"
+Q-MISSING,STD-02,business_licenses,status_change_dtm,completeness,1212132,1131478,93.346104,1131478,93.346104,retain_null_or_null_invalid,"[{""source_row_num"": 1, ""bronze"": """", ""silver"": null}, {""source_row_num"": 2, ""bronze"": """", ""silver"": null}, {""source_row_num"": 3, ""bronze"": """", ""silver"": null}]"
+Q-OUTSIDE-BUSINESS-RANGE,Q-DATE-01,business_licenses,status_change_dtm,validity,1212132,0,0.0,0,0.0,flag_and_preserve,[]
+Q-MISSING,STD-02,business_licenses,term_start_dtm,completeness,1212132,2719,0.224316,2719,0.224316,retain_null_or_null_invalid,"[{""source_row_num"": 14042, ""bronze"": """", ""silver"": null}, {""source_row_num"": 37298, ""bronze"": """", ""silver"": null}, {""source_row_num"": 45804, ""bronze"": """", ""silver"": null}]"
+Q-OUTSIDE-BUSINESS-RANGE,Q-DATE-01,business_licenses,term_start_dtm,validity,1212132,0,0.0,0,0.0,flag_and_preserve,[]
+Q-MISSING,STD-02,business_licenses,term_end_dtm,completeness,1212132,170,0.014025,170,0.014025,retain_null_or_null_invalid,"[{""source_row_num"": 1120, ""bronze"": """", ""silver"": null}, {""source_row_num"": 2412, ""bronze"": """", ""silver"": null}, {""source_row_num"": 4281, ""bronze"": """", ""silver"": null}]"
+Q-OUTSIDE-BUSINESS-RANGE,Q-DATE-01,business_licenses,term_end_dtm,validity,1212132,2,0.000165,2,0.000165,flag_and_preserve,"[{""source_row_num"": 8158, ""bronze"": ""08/17/0206"", ""silver"": ""0206-08-17""}, {""source_row_num"": 67761, ""bronze"": ""01/01/9999"", ""silver"": ""9999-01-01""}]"
+Q-MISSING,STD-02,business_licenses,application_created_dtm,completeness,1212132,929252,76.662608,929252,76.662608,retain_null_or_null_invalid,"[{""source_row_num"": 1, ""bronze"": """", ""silver"": null}, {""source_row_num"": 2, ""bronze"": """", ""silver"": null}, {""source_row_num"": 3, ""bronze"": """", ""silver"": null}]"
+Q-OUTSIDE-BUSINESS-RANGE,Q-DATE-01,business_licenses,application_created_dtm,validity,1212132,0,0.0,0,0.0,flag_and_preserve,[]
+Q-PERIOD-INVERSION,Q-DATE-01,business_licenses,term_start_dtm + term_end_dtm,consistency,1212132,2963,0.244445,2963,0.244445,flag_and_exclude_matching_candidate,"[{""source_row_num"": 1343}, {""source_row_num"": 1930}, {""source_row_num"": 2142}]"
+Q-MISSING,STD-02,community_areas,community_area_num,completeness,77,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-MISSING,STD-02,community_areas,community_area_name,completeness,77,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,STD-02,community_areas,community_area_name,consistency,77,0,0.0,0,0.0,normalize_representation,[]
+Q-MISSING,STD-02,community_areas,geometry,completeness,77,0,0.0,0,0.0,retain_null_or_null_invalid,[]
+Q-REPRESENTATION,STD-02,community_areas,geometry,consistency,77,0,0.0,0,0.0,normalize_representation,[]
